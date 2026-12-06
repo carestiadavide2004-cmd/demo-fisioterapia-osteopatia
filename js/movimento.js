@@ -94,7 +94,14 @@
   /* Schede e card: in sequenza */
   ST.batch('[data-entra]', {
     start: 'top 90%', once: true,
-    onEnter: function (gruppo) { gsap.to(gruppo, { opacity: 1, y: 0, duration: .85, ease: 'expo.out', stagger: .08, overwrite: true }); }
+    onEnter: function (gruppo) {
+      // dopo un salto (schede, link con #) quelle già sopra lo schermo compaiono subito:
+      // così le schede visibili non aspettano in coda
+      var sopra = gruppo.filter(function (el) { return el.getBoundingClientRect().bottom < 0; });
+      var resto = gruppo.filter(function (el) { return sopra.indexOf(el) === -1; });
+      if (sopra.length) gsap.set(sopra, { opacity: 1, y: 0, overwrite: true });
+      if (resto.length) gsap.to(resto, { opacity: 1, y: 0, duration: .85, ease: 'expo.out', stagger: .08, overwrite: true });
+    }
   });
 
   /* Prima visita: la linea si riempie, le giunture si accendono una dopo l'altra */

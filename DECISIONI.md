@@ -51,5 +51,10 @@
 - Dove: pagina Trattamenti, scheda "La colonna vertebrale" sotto i due trattamenti di Osteopatia (sul computer in colonna a destra, dove c'era spazio vuoto). Nella home no: lì c'è già il manichino e si tiene un solo 3D per pagina.
 - Com'è: modello stilizzato costruito nel codice (24 vertebre con dischi color salvia, sacro come 5 vertebre unite, coccige), ceramica bianca opaca, asta di metallo satinato e base color sabbia. Ruota piano (un giro in circa 35 secondi). Etichette Cervicale, Dorsale, Lombare, Sacro con il numero di vertebre e il segno "anello con punto".
 - Testo solo descrittivo (in config.js): cosa sono i quattro tratti e che in visita si osserva come si muove la colonna. Nessuna frase tipo "riallineare".
-- Peso: js/colonna.js 12 KB, Three.js condiviso con il resto del sito, nessuna texture. Immagine ferma 12 KB (telefono) o 22 KB.
+- Peso: js/colonna.js 17 KB, Three.js condiviso con il resto del sito, nessuna texture. Immagine ferma 12 KB (telefono) o 22 KB.
 - Con "riduci movimento" o senza WebGL resta l'immagine ferma con le stesse etichette.
+
+## Revisione da art director (fase 6, 6/12)
+- Orari: giorno sempre su una riga; le fasce stanno su una riga se c'è spazio, altrimenti una sotto l'altra senza puntino (container query in css/style.css, sezione ORARI).
+- Trattamenti al telefono: le categorie con più di 3 trattamenti mostrano i primi 3 e il pulsante "Vedi tutti". Arrivando da un link "#t-…" la categoria si apre da sola. Soglia in js/contenuti.js (CORTO = 3).
+- Prima visita: la foto d'apertura ora è assets/img/trattamento-anca-*. La foto colloquio-appunti-* non è più usata: lasciata nella cartella (non cancellata).

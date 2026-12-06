@@ -21,7 +21,11 @@ Cartella: ~/Desktop/SITI WEB DI PROVA/demo servizi/demo-fisioterapia. Repository
   - PROVE: usare Playwright con chromium.launch({ channel: 'chromium' }) → usa la GPU del Mac (Metal). Mai SwiftShader (lentissimo).
   - Colonna vertebrale (facoltativa) FATTA: js/colonna.js, scheda sotto i trattamenti di Osteopatia (trattamenti.html), testi in config.js → categorie[osteopatia].colonna. Immagini ferme assets/3d/colonna-600/-1000.webp (posizioni delle etichette in js/contenuti.js → TRATTI, da rifare con tools/colonna-foto.mjs se cambia la forma). 60 fps, si carica solo vicino alla sezione.
 - [x] 5. Agendo preparato e spento: js/agendo.js + ponte in fondo a js/prenota.js. Provato con un Firebase finto (scratchpad/finto + tools/agendo.mjs): 6 casi ok. Istruzioni per accenderlo in DECISIONI.md.
-- [ ] 6. Revisione da art director (390/768/1440), almeno 10 difetti corretti, ricontrollo testi sanitari
+- [x] 6. Revisione da art director (390/768/1440), almeno 10 difetti corretti, ricontrollo testi sanitari
+  - Corretti 12: orari che andavano a capo a metà (home e piè di pagina); casella grigia vuota in "Da sapere" (prima visita, tablet); doppio spazio in "Trascina per girare il manichino"; suggerimento che restava sopra il manichino dopo la scelta di una zona; schede trattamento più compatte (durata e "Aggiungi" sulla stessa riga); "Vedi tutti i 6 trattamenti" al telefono; foto di categoria accanto al titolo sul tablet; avviso sanitario non più tutto in grassetto; pagine del piè di pagina su due colonne al telefono e colonne ribilanciate al computer; foto d'apertura della prima visita più pertinente (valutazione dell'anca al posto del portatile); schede che dopo un salto comparivano in ritardo; riga del domicilio accorciata.
+  - Trattamenti al telefono: da 10.500 a circa 9.300 px.
+  - Testi: due ritocchi prudenti ("cosa è emerso dai test" al posto di "i risultati"; "un solo metodo" al posto di "un unico metodo"). Nessuna promessa, superlativo, recensione o numero di pazienti.
+  - La fascia vuota dopo la hero nelle foto a pagina intera è solo un effetto della foto (sezione 3D "sticky"): dal vero scorre bene.
 - [ ] 7. Playwright veloce su Chromium (max 6 minuti)
 - [ ] 8. Pubblicazione: repository pubblico, Pages, verifica online
 

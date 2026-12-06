@@ -129,6 +129,9 @@
     segnaScelta();
     riempi(z);
     if (stato.tre) stato.tre.evidenzia(id); else alone2D();
+    // scelta una zona, il suggerimento "Trascina per girare" non serve più (e non copre i punti)
+    var aiuto = dove.querySelector('.dove__aiuto');
+    if (aiuto) aiuto.classList.add('is-via');
     if (opz.apri !== false) apri(); else inquadra();
     if (opz.focus !== false && !mobile.matches) { try { pannello.focus({ preventScroll: true }); } catch (e) { /* niente */ } }
     try { history.replaceState(null, '', location.pathname + '?zona=' + id); } catch (e) { /* file:// */ }

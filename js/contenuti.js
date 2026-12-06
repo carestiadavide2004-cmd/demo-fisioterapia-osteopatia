@@ -27,7 +27,7 @@
     var parti = [];
     if (t.sedute) parti.push('<span>' + ic('cal') + t.sedute + ' sedute da ' + t.durata + ' min</span>', '<span>' + FC.euro(Math.round(t.prezzo / t.sedute)) + ' a seduta</span>');
     else parti.push('<span>' + ic('orologio') + FC.durata(t.durata) + '</span>');
-    if (t.domicilio) parti.push('<span>' + ic('casa') + 'A casa tua · zona da scegliere</span>');
+    if (t.domicilio) parti.push('<span>' + ic('casa') + 'A casa tua</span>');
     return '<p class="voce__meta">' + parti.join('') + '</p>';
   }
   FC.html = { ic: ic, foto: foto, pulsanteAggiungi: pulsanteAggiungi };
@@ -116,6 +116,14 @@
       io3.observe(fig);
     };
 
+    var CORTO = 3;
+    var espandi = function (ul) {
+      if (!ul || !ul.classList.contains('listino--corto')) return;
+      ul.classList.remove('listino--corto');
+      var bt = ul.parentNode.querySelector('[data-vedi-tutti]');
+      if (bt) bt.remove();
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    };
     var schede = document.querySelector('[data-schede]');
     schede.innerHTML = C.categorie.map(function (c, i) {
       return '<a class="scheda" href="#' + c.id + '"' + (i ? '' : ' aria-current="true"') + '>' + esc(c.nome) + '</a>';
@@ -128,16 +136,28 @@
         '<h2 id="cat-' + c.id + '" data-righe>' + esc(c.nome) + '</h2><p>' + esc(c.intro) + '</p></div>' +
         (c.foto ? '<figure class="foto categoria__foto" data-tenda>' + foto(c.foto, c.fotoAlt, '(min-width: 1024px) 38vw, 100vw') +
           (C.demo ? '<figcaption class="etichetta-foto">Immagine di esempio</figcaption>' : '') + '</figure>' : '') +
-        '</div><ul class="listino" data-sequenza>' +
+        '</div><ul class="listino' + (n > CORTO ? ' listino--corto' : '') + '" data-sequenza>' +
         c.trattamenti.map(function (t) {
           return '<li class="voce" id="t-' + t.id + '" data-entra>' +
             '<div class="voce__testa"><h3>' + esc(t.nome) + '</h3>' +
             '<p class="voce__prezzo">' + (t.sedute ? '' : '<small>da</small>') + FC.euro(t.prezzo) + '</p></div>' +
-            meta(t) + '<p>' + esc(t.descrizione) + '</p>' +
-            '<div class="voce__azioni">' + pulsanteAggiungi(t) + '</div></li>';
-        }).join('') + '</ul>' + (c.colonna ? colonnaHtml(c.colonna) : '') + '</section>';
+            '<p>' + esc(t.descrizione) + '</p>' +
+            '<div class="voce__azioni">' + meta(t) + pulsanteAggiungi(t) + '</div></li>';
+        }).join('') + '</ul>' +
+        // sul telefono le categorie lunghe mostrano i primi 3 trattamenti (il CSS nasconde gli altri)
+        (n > CORTO ? '<button class="btn btn--linea btn--largo vedi-tutti" type="button" data-vedi-tutti>Vedi tutti i ' + n + ' trattamenti</button>' : '') +
+        (c.colonna ? colonnaHtml(c.colonna) : '') + '</section>';
     }).join('');
     avviaColonna();
+    listino.addEventListener('click', function (e) {
+      var bt = e.target.closest('[data-vedi-tutti]');
+      if (!bt) return;
+      var ul = bt.parentNode.querySelector('.listino');
+      var primo = ul.children[CORTO];
+      espandi(ul);
+      // il fuoco va al primo trattamento comparso, senza spostare la pagina
+      if (primo) { primo.setAttribute('tabindex', '-1'); try { primo.focus({ preventScroll: true }); } catch (err) { /* niente */ } }
+    });
 
     // Scheda attiva mentre si scorre (senza spostare la pagina in verticale)
     var link = Array.prototype.slice.call(schede.querySelectorAll('a'));
@@ -165,6 +185,7 @@
       if (h.indexOf('t-') !== 0) return;
       var el = document.getElementById(h);
       if (!el) return;
+      espandi(el.closest('.listino--corto'));
       el.classList.add('is-evidenza');
       setTimeout(function () { el.classList.remove('is-evidenza'); }, 4000);
     };

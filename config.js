@@ -161,7 +161,7 @@ window.CONFIG = {
       intro: "Dalla valutazione funzionale al ritorno all’allenamento, un passo alla volta.",
       trattamenti: [
         { id: "valutazione-funzionale", nome: "Valutazione funzionale", durata: 60, prezzo: 70,
-          descrizione: "Test di movimento, forza, mobilità ed equilibrio, utili per capire da dove partire. Alla fine ti spieghiamo i risultati e gli obiettivi del percorso." },
+          descrizione: "Test di movimento, forza, mobilità ed equilibrio, utili per capire da dove partire. Alla fine ti spieghiamo cosa è emerso dai test e gli obiettivi del percorso." },
         { id: "seduta-riabilitazione", nome: "Seduta di riabilitazione", durata: 60, prezzo: 50,
           descrizione: "Esercizio terapeutico guidato, con carichi e difficoltà che crescono per gradi, adattato al tuo sport e alla fase del recupero." },
         { id: "ritorno-sport", nome: "Ritorno all’attività sportiva", durata: 60, prezzo: 55,

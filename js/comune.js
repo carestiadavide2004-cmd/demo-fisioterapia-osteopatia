@@ -115,7 +115,8 @@
   // "Lunedì – giovedì   08:30–13:00 · 14:30–19:30"
   function riempiOrari() {
     var ordine = [1, 2, 3, 4, 5, 6, 0];
-    var testo = function (g) { var f = C.orari[g] || []; return f.length ? f.map(function (x) { return x[0] + '–' + x[1]; }).join(' · ') : 'chiuso'; };
+    // ogni fascia resta intera; se lo spazio è poco le fasce vanno una sotto l'altra (CSS)
+    var testo = function (g) { var f = C.orari[g] || []; return f.length ? f.map(function (x) { return '<span>' + x[0] + '–' + x[1] + '</span>'; }).join('<span class="orari__sep" aria-hidden="true">·</span>') : 'chiuso'; };
     var gruppi = [];
     ordine.forEach(function (g) {
       var t = testo(g), u = gruppi[gruppi.length - 1];
@@ -125,7 +126,7 @@
     var html = gruppi.map(function (gr) {
       var nome = maiuscola(GIORNI[gr.giorni[0]]) + (gr.giorni.length > 1 ? ' – ' + GIORNI[gr.giorni[gr.giorni.length - 1]] : '');
       var qui = gr.giorni.indexOf(oggi) !== -1;
-      return '<li' + (qui ? ' class="is-oggi"' : '') + '><span>' + nome + (qui ? ' <span class="sr-only">(oggi)</span>' : '') + '</span><span>' + gr.t + '</span></li>';
+      return '<li' + (qui ? ' class="is-oggi"' : '') + '><span class="orari__giorno">' + nome + (qui ? ' <span class="sr-only">(oggi)</span>' : '') + '</span><span class="orari__fasce">' + gr.t + '</span></li>';
     }).join('');
     document.querySelectorAll('[data-orari]').forEach(function (ul) { ul.innerHTML = html; });
   }

@@ -553,7 +553,17 @@ strong { font-weight: 650; }
 .orari li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px dashed var(--filo); }
 .orari li:last-child { border-bottom: 0; }
 .orari li.is-oggi { font-weight: 650; }
-.orari li span:last-child { text-align: right; }
+.orari { container-type: inline-size; }
+.orari__giorno { white-space: nowrap; }
+.orari__fasce { display: flex; flex-wrap: wrap; justify-content: flex-end; text-align: right; }
+.orari__fasce > span { white-space: nowrap; }
+.orari__sep { margin: 0 .4em; }
+/* poco spazio (telefono, piè di pagina su computer): una fascia per riga, senza puntino */
+@container (max-width: 24em) {
+  .orari__fasce { flex-direction: column; align-items: flex-end; }
+  .orari__sep { display: none; }
+}
+@container (max-width: 15em) { .orari__giorno { white-space: normal; } }
 .come { list-style: none; padding: 0; display: grid; gap: 12px; margin-top: 12px; }
 .come li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
 .come .ic { color: var(--acqua); margin-top: 3px; }
@@ -629,13 +639,17 @@ strong { font-weight: 650; }
 .piede__legale { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--filo-chiaro); display: grid; gap: 8px; font-size: var(--fs-mini); color: rgba(250, 247, 242, .66); }
 .piede__legale a { color: rgba(250, 247, 242, .9); }
 .piede__colonne { display: grid; gap: 36px; }
+/* telefono: le pagine su due colonne, il piè di pagina resta corto */
+@media (max-width: 719px) { .piede__pagine { grid-template-columns: 1fr 1fr; column-gap: 16px; } }
 @media (min-width: 720px) {
   .piede__colonne { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 1024px) {
   .piede { padding-bottom: 40px; }
-  .piede__alto { grid-template-columns: 4fr 8fr; gap: 64px; }
-  .piede__colonne { grid-template-columns: 1.15fr 1fr .8fr; }
+  .piede__colonne { grid-template-columns: 1.1fr 1.15fr .85fr; }
+}
+@media (min-width: 1200px) {
+  .piede__alto { grid-template-columns: 3.4fr 8.6fr; gap: 64px; }
 }
 
 /* ==========================================================================
@@ -853,6 +867,18 @@ html:has(.schede) { scroll-padding-top: calc(var(--testata-h) + 84px); }
 .aggiungi[aria-pressed="true"] .ic-piu { display: none; }
 .aggiungi[aria-pressed="true"] .ic-spunta { display: block; }
 .listino-nota { margin-top: 22px; font-size: var(--fs-piccolo); color: var(--ink-tenue); }
+.voce__azioni .voce__meta { flex: 1; min-width: 0; }
+.vedi-tutti { display: none; }
+@media (max-width: 719px) {
+  .listino--corto > .voce:nth-child(n+4) { display: none; }
+  .listino--corto + .vedi-tutti { display: inline-flex; margin-top: -8px; }
+}
+/* tablet: foto della categoria accanto al titolo, non a tutta larghezza */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .categoria__lato { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; }
+  .categoria__foto { aspect-ratio: 4 / 3; }
+  .categoria--senza-foto .categoria__lato { grid-template-columns: 1fr; }
+}
 @media (min-width: 720px) {
   .listino { grid-template-columns: 1fr 1fr; }
 }
@@ -907,10 +933,11 @@ html:has(.schede) { scroll-padding-top: calc(var(--testata-h) + 84px); }
    DOVE TI FA MALE?
    ========================================================================== */
 .avviso-salute {
-  display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-piccolo); font-weight: 600;
+  display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-piccolo); font-weight: 500;
   background: var(--acqua-chiaro); color: var(--acqua-scuro); border-radius: var(--raggio-s); padding: 12px 14px; margin-top: 22px; max-width: 60ch;
 }
 .avviso-salute .ic { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.avviso-salute strong { font-weight: 700; }
 .dove { display: grid; gap: 24px; padding-bottom: var(--sez); }
 .dove__palco {
   position: relative; border-radius: 24px; overflow: hidden; height: min(68svh, 620px); min-height: 440px;
@@ -921,6 +948,7 @@ html:has(.schede) { scroll-padding-top: calc(var(--testata-h) + 84px); }
 .dove__tela:active { cursor: grabbing; }
 .dove.is-3d .dove__tela { opacity: 1; }
 .dove__aiuto { position: absolute; left: 12px; top: 12px; z-index: 3; display: none; align-items: center; gap: 8px; font-size: var(--fs-mini); font-weight: 600; color: var(--ink-tenue); background: rgba(250, 247, 242, .92); border-radius: 999px; padding: 0 12px; min-height: 36px; white-space: nowrap; transition: opacity .5s var(--ease); }
+.dove__aiuto { pointer-events: none; }
 .dove__aiuto.is-via { opacity: 0; }
 @media (max-width: 539px) { .dove__aiuto-extra { display: none; } }
 .dove__nota {
@@ -1110,6 +1138,8 @@ html:has(.schede) { scroll-padding-top: calc(var(--testata-h) + 84px); }
 }
 @media (min-width: 1024px) { .vantaggi--tre { grid-template-columns: repeat(3, 1fr); } }
 .vantaggi .segnaposto { margin-top: 12px; }
+/* su due colonne, l'ultima scheda dispari prende tutta la riga (niente casella vuota) */
+@media (min-width: 720px) and (max-width: 1023px) { .vantaggi > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .sezione .avviso-salute { margin-top: 28px; }
 .galleria__nota { margin-top: 12px; font-size: var(--fs-mini); }
 .galleria figure { margin: 0; }
