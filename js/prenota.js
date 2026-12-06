@@ -84,8 +84,13 @@
   /* ---------- Giorni e orari (modalità WhatsApp) ----------
      Orari ogni 30 minuti dentro l'orario di apertura, con tutta la durata
      prima della chiusura. Oggi: solo da adesso + 2 ore (ora italiana). */
+  // Agendo (se acceso, pronto e adatto a questi trattamenti) decide orari e giorni chiusi
+  function ag() { return window.FCagendo && window.FCagendo.pronto() ? window.FCagendo : null; }
+  function agAttesa() { return !!(window.FCagendo && window.FCagendo.inCarica()); }
   function orariPer(data) {
-    if (window.FCagendo && window.FCagendo.pronto()) return window.FCagendo.orari(data, elementi());
+    var a = ag();
+    if (a) return a.orari(data);
+    if (agAttesa()) return [];   // gli orari liberi stanno arrivando
     var dur = totDurata(), r = FC.oraRoma(), out = [];
     if (data < r.data) return out;
     FC.fasce(data).forEach(function (f) {
@@ -97,10 +102,12 @@
     return out;
   }
   function giorni() {
-    var oggi = FC.oraRoma().data, out = [];
-    for (var i = 0; i < P.giorni; i++) {
+    var oggi = FC.oraRoma().data, out = [], a = ag(), attesa = !a && agAttesa();
+    var n = a ? Math.min(P.giorni, a.giorniMax()) : P.giorni;
+    for (var i = 0; i < n; i++) {
       var d = FC.piuGiorni(oggi, i);
-      var stato = !FC.fasce(d).length ? 'chiuso' : (orariPer(d).length ? 'ok' : 'pieno');
+      var chiuso = a ? !a.aperto(d) : !FC.fasce(d).length;
+      var stato = chiuso ? 'chiuso' : (attesa || orariPer(d).length ? 'ok' : 'pieno');
       out.push({ data: d, stato: stato });
     }
     return out;
@@ -154,10 +161,11 @@
     primoFocus(el.ore);
     el.aiutoDurata.textContent = 'durata ' + FC.durata(totDurata());
     var oggi = FC.oraRoma().data;
-    el.aiutoOrario.textContent = !pren.giorno ? 'Nei prossimi giorni non ci sono orari per questa durata: scrivici su WhatsApp e troviamo una soluzione.'
+    el.aiutoOrario.textContent = agAttesa() ? 'Carico gli orari liberi…'
+      : !pren.giorno ? 'Nei prossimi giorni non ci sono orari per questa durata: scrivici su WhatsApp e troviamo una soluzione.'
       : !ore.length ? 'Nessun orario per questa durata in questo giorno: scegline un altro.'
+      : ag() ? 'Orari liberi aggiornati in tempo reale.'
       : pren.giorno === oggi ? 'Per oggi mostriamo gli orari da qui a due ore in poi.'
-      : (window.FCagendo && window.FCagendo.pronto()) ? 'Orari liberi aggiornati in tempo reale.'
       : 'È una richiesta: lo studio ti conferma giorno e ora.';
   }
   function segna(box, attr, valore) { // aggiorna la scelta senza ridisegnare (il focus resta dov'è)
@@ -180,10 +188,10 @@
   }
   function disegnaOrari() { disegnaGiorni(); disegnaOre(); aggiornaInvio(); }
   function aggiornaInvio() {
-    var ag = window.FCagendo && window.FCagendo.pronto();
-    el.inviaTesto.textContent = ag ? 'Conferma la prenotazione' : 'Invia la richiesta su WhatsApp';
-    el.invia.querySelector('.ic').style.display = ag ? 'none' : '';
-    el.inviaNota.textContent = ag ? 'Ricevi la conferma dallo studio. Non serve registrarsi.' : 'Si apre WhatsApp con il messaggio già scritto: controlla e premi invia.';
+    var a = !!ag();
+    el.inviaTesto.textContent = a ? 'Conferma la prenotazione' : 'Invia la richiesta su WhatsApp';
+    el.invia.querySelector('.ic').style.display = a ? 'none' : '';
+    el.inviaNota.textContent = a ? 'Ricevi la conferma dallo studio. Non serve registrarsi.' : 'Si apre WhatsApp con il messaggio già scritto: controlla e premi invia.';
   }
 
   /* ---------- Controllo e invio ---------- */
@@ -231,8 +239,9 @@
     var d = controlla();
     if (!d.ok) { errore(d.msg, d.campo); return; }
     errore('');
-    if (window.FCagendo && window.FCagendo.pronto() && window.FCagendo.puo(elementi(), haDomicilio())) {
-      window.FCagendo.invia({ data: pren.giorno, ora: pren.ora, nome: d.nome, tel: d.tel }, {
+    var a = ag();
+    if (a) {
+      a.invia({ data: pren.giorno, ora: pren.ora, nome: d.nome, tel: d.tel }, {
         attesa: function (on) { foglio.classList.toggle('is-invio', on); el.inviaTesto.textContent = on ? 'Invio in corso…' : 'Conferma la prenotazione'; },
         fatto: function (stato) { fatto(d, 'agendo', stato); },
         preso: function () { pren.ora = null; disegnaOrari(); errore('Questo orario è appena stato preso: scegline un altro.'); },
@@ -315,6 +324,111 @@
     voci = carica(); aggiornaPulsanti(); aggiornaBarra();
     if (foglio.open) disegnaFoglio();
   });
+
+  /* ---------- Agendo: orari liberi veri (SPENTO nella demo) ----------
+     Si accende da config.js → agendo: { attivo: true, slug: "…" }.
+     js/agendo.js e Firebase si caricano solo alla prima apertura del foglio
+     con un trattamento. Se Agendo non risponde entro 12 secondi, o la
+     prenotazione online non riesce, si torna a WhatsApp senza perdere le scelte.
+     Vanno sempre su WhatsApp: il domicilio (serve la zona e, in modalità privacy,
+     Agendo non accetta note), più di agendo.maxTrattamenti trattamenti insieme e i
+     trattamenti che in Agendo non esistono con lo stesso nome. */
+  var AGC = C.agendo || {};
+  if (AGC.attivo === true && AGC.slug) window.FCagendo = (function () {
+    var stato = 'attesa';   // attesa → carica → pronto, oppure errore (= WhatsApp)
+    var mod = null, api = null, busy = null, stop = null, inviando = false;
+    var scelti = [], ui = null, ridisegna = null, catene = {};
+    var MAX = AGC.maxTrattamenti || 3;
+    function conTempo(p, ms) { return Promise.race([p, new Promise(function (_, no) { setTimeout(function () { no(new Error('tempo-scaduto')); }, ms); })]); }
+    function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim(); }
+    function servizi() { // trattamenti scelti → servizi di Agendo con lo stesso nome; null se uno manca
+      var out = [];
+      for (var i = 0; i < scelti.length; i++) {
+        var nome = norm(scelti[i].nome), s = null;
+        api.business.services.forEach(function (x) { if (!s && norm(x.name) === nome) s = x; });
+        if (!s) return null;
+        out.push(s);
+      }
+      return out;
+    }
+    function soloWa() { // perché questa scelta va su WhatsApp ('' = si prenota con Agendo)
+      if (scelti.some(function (t) { return t.domicilio; })) return 'La seduta a domicilio si prenota su WhatsApp: così ci indichi anche la zona.';
+      if (scelti.length > MAX) return 'Per più di ' + MAX + ' trattamenti insieme mandaci la richiesta su WhatsApp: troviamo noi il momento giusto.';
+      if (api && !servizi()) return 'Uno dei trattamenti scelti non si prenota online: mandaci la richiesta su WhatsApp e ti confermiamo noi.';
+      return '';
+    }
+    function pronto() { return stato === 'pronto' && !!busy && scelti.length > 0 && !soloWa(); }
+    function inCarica() { return (stato === 'carica' || (stato === 'pronto' && !busy)) && scelti.length > 0 && !soloWa(); }
+    function nota() {
+      if (!ui) return;
+      var t = stato === 'errore' ? 'In questo momento non riusciamo a leggere gli orari liberi: scegli giorno e ora e mandaci la richiesta su WhatsApp. Ti confermiamo noi.'
+        : soloWa() || (inCarica() ? 'Carico gli orari liberi…' : '');
+      ui.notaAgendo.textContent = t;
+      ui.notaAgendo.hidden = !t;
+    }
+    function aggiorna() { nota(); if (ridisegna && foglio.open) ridisegna(); }
+    function spegni() { stato = 'errore'; if (stop) { stop(); stop = null; } nota(); }
+    function errore(err) {
+      if (stato === 'errore') return;
+      console.warn('Agendo non risponde: la prenotazione passa a WhatsApp.', err);
+      spegni();
+      if (ridisegna && foglio.open) ridisegna();
+    }
+    function avvia() {
+      stato = 'carica';
+      conTempo(import(new URL('js/agendo.js?v=1', document.baseURI).href).then(function (m) {
+        mod = m;
+        return m.collega({ slug: AGC.slug, firebase: AGC.firebase, appCheckSiteKey: AGC.appCheckSiteKey });
+      }), 12000).then(function (a) {
+        if (stato !== 'carica') return;
+        api = a; stato = 'pronto';
+        var oggi = FC.oraRoma().data;
+        var attesa = setTimeout(function () { errore(new Error('orari-non-arrivati')); }, 12000);
+        stop = api.watchBusy(oggi, FC.piuGiorni(oggi, P.giorni - 1), function (perData) {
+          clearTimeout(attesa); busy = perData; aggiorna();
+        }, function (err) { clearTimeout(attesa); errore(err); });
+        aggiorna();
+      }).catch(errore);
+    }
+    return {
+      pronto: pronto,
+      inCarica: inCarica,
+      // chiamata a ogni disegno del foglio: ricorda le scelte e, la prima volta, collega Agendo
+      prepara: function (elementi, elUi, fn) {
+        scelti = elementi; ui = elUi; ridisegna = fn;
+        if (stato === 'attesa' && scelti.length && !soloWa()) avvia();
+        nota();
+      },
+      orari: function (data) {
+        var lista = mod.catena(api.business, data, servizi(), busy[data] || {});
+        catene[data] = {};
+        lista.forEach(function (c) { catene[data][c.start] = c; });
+        return lista.map(function (c) { return c.start; });
+      },
+      aperto: function (data) { return mod.openRanges(api.business, data).length > 0; },
+      giorniMax: function () { return (api.business.booking.maxDaysAhead || 0) + 1; },
+      puo: pronto,
+      invia: function (d, cb) {
+        if (inviando) return;
+        var c = catene[d.data] && catene[d.data][d.ora];
+        if (!c) { cb.preso(); return; }
+        inviando = true; cb.attesa(true);
+        conTempo(api.prenota({ date: d.data, piano: c.piano, name: d.nome.slice(0, 80), phone: d.tel }), 25000).then(function (r) {
+          inviando = false; cb.attesa(false); cb.fatto(r.status);
+        }, function (err) {
+          inviando = false; cb.attesa(false);
+          if (err && err.code === 'slot-taken') {
+            api.fetchBusy(d.data, d.data).then(function (b) { busy[d.data] = b[d.data] || {}; aggiorna(); }).catch(function () { /* arriva col prossimo aggiornamento */ });
+            cb.preso();
+          } else {
+            console.warn('Prenotazione con Agendo non riuscita: si passa a WhatsApp.', err);
+            cb.errore();
+          }
+        });
+      },
+      spegni: spegni
+    };
+  })();
 
   aggiornaPulsanti();
   aggiornaBarra();

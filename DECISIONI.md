@@ -27,3 +27,22 @@
 ## Prenotazione
 - Come Velia: barra "Vedi la tua prenotazione" con durata e totale indicativo, foglio con riepilogo, 14 giorni, orari ogni 30 minuti, oggi solo da 2 ore dopo l'ora italiana attuale.
 - Il domicilio chiede la zona (elenco in config.js). Con Agendo acceso il domicilio passa sempre a WhatsApp, perché la zona non si può inviare: in modalità privacy Agendo non accetta note.
+
+## Agendo (fase 5): preparato e SPENTO
+- File: js/agendo.js (calcoli degli orari e Firestore, copiati da Velia, che è allineata all'ultima versione di Agendo) + "ponte" in fondo a js/prenota.js (window.FCagendo). Esiste solo con agendo.attivo: true; Firebase si carica alla prima apertura del foglio con un trattamento. Da spento non si scarica nulla.
+- Modalità privacy: la prenotazione contiene solo trattamento, giorno, ora, nome e telefono. Mai note: le regole di Agendo le rifiutano per i fisioterapisti.
+- Più trattamenti (al massimo 3, agendo.maxTrattamenti): uno dopo l'altro alle mezz'ore, stesso fisioterapista se possibile, tutti in UNA transazione con le fasce da 30 minuti.
+- Vanno sempre su WhatsApp: il domicilio (serve la zona), più di 3 trattamenti insieme, i trattamenti che in Agendo non hanno lo stesso nome. Il foglio spiega il motivo.
+- Se Agendo non risponde entro 12 secondi, o l'invio non riesce, il foglio lo dice e torna a WhatsApp.
+- Con Agendo acceso valgono orari, chiusure, preavviso e giorni di anticipo di Agendo, non quelli di config.js.
+- Prova del 6/12 con un Firebase finto (mai toccato il vero Agendo, nessuna prenotazione creata): orari liberi, giorno chiuso, prenotazione con i campi esatti e senza note, due trattamenti in fila, domicilio, anti-spam guasto, invio rifiutato, Agendo spento. Tutto ok.
+
+### Cosa devi fare in Agendo per accenderlo
+1. Crea l'attività di tipo "Fisioterapista" (ad appuntamenti, la modalità privacy si accende da sola) e pubblicala.
+2. Inserisci i servizi con gli STESSI NOMI del listino di config.js (es. "Prima visita fisioterapica", "Seduta di terapia manuale") e la stessa durata. Anche "Pacchetto 5 sedute" e "Pacchetto 10 sedute" se vuoi prenotarli online (durata della prima seduta: 45 minuti). "Fisioterapia a domicilio" non serve: va sempre su WhatsApp.
+3. Inserisci i fisioterapisti e, per ogni servizio, chi lo esegue.
+4. Controlla orari, giorni di chiusura, preavviso e giorni di anticipo (il modello parte da 12 ore e 60 giorni): con Agendo acceso valgono questi.
+5. Impostazioni → Sito web: accendi "Ricevi prenotazioni dal sito", scegli se usare la "Conferma automatica" e scrivi l'indirizzo del sito. Gli orari passano a ogni 30 minuti.
+6. Anti-spam (App Check con reCAPTCHA Enterprise): nella console Google Cloud controlla che il dominio del sito sia tra quelli permessi dalla chiave (per la demo: carestiadavide2004-cmd.github.io). Non verificato da me.
+7. In config.js: agendo.attivo: true e agendo.slug = la parte dopo /prenota/ nel link pubblico della pagina Agendo. Attenzione: non è il "Codice dell'attività" mostrato in Impostazioni → Sito web.
+8. Prova: aprendo la prenotazione deve comparire "Orari liberi aggiornati in tempo reale". Fai una prenotazione di prova e poi annullala dal pannello.

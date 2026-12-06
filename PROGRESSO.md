@@ -14,12 +14,13 @@ Cartella: ~/Desktop/SITI WEB DI PROVA/demo servizi/demo-fisioterapia. Repository
 - [x] 1. Nome controllato (ok), DIREZIONE.md, config.js, base comune (stili, componenti)
 - [x] 2. Home e Trattamenti con prenotazione completa (WhatsApp) — la sezione 3D della home per ora mostra le pose ferme (immagini in fase 4)
 - [x] 3. Dove ti fa male? (versione 2D con zone, vista davanti/dietro, pannello; il 3D si aggancia in fase 4 con window.FCdove.attiva3D), Prima visita, Lo studio (mappa al clic, js/mappa.js), per-studi (QR fatto con Core Image di macOS e verificato), privacy, 404 (base href per GitHub Pages), og.jpg, icona iPhone
-- [ ] 4. 3D: manichino, 4 pose nella home, versione interattiva, controllo qualità (max 3 giri); poi colonna vertebrale se c'è tempo
-  - FATTO: js/manichino.js (manichino costruito nel codice, legno con venatura, zona in verde acqua, ombra che sfuma), js/scena-movimento.js (home: 4 pose con lo scorrimento, schede, pallino e linea; immagini di riserva caricate solo se servono). Home controllata a 390 e 1440: ok, 0 errori.
-  - FATTO: "Dove ti fa male?" in 3D (caricato in fondo a js/dove.js): zone, cambio davanti/dietro e rotazione automatica verso la zona funzionano (prova del 6/12 a 1440).
-  - DA FARE: 1) trascinamento e tocco sul manichino non hanno risposto nella prova Playwright (aiuto non sparito, zona non scelta): controllare gli eventi pointer in avviaDove. 2) Prova a 390 (foglio aperto + zoom sulla zona). 3) Creare le immagini assets/3d/posa-N-600/-1000.webp con tools/foto3d.mjs (fotografa() in js/manichino.js), oggi mancano (404). 4) Commit fase 4.
-  - Strumenti di prova in scratchpad/tools: scena.mjs (home), dove3d.mjs (pagina dove), foto3d.mjs (immagini ferme), sufondo.mjs. Texture legno rifatta con scratchpad/gen/legno.mjs (contrasto x2.1).
-- [ ] 5. Agendo preparato e spento
+- [x] 4. 3D: manichino, 4 pose nella home, versione interattiva, controllo qualità (max 3 giri)
+  - js/manichino.js (manichino costruito nel codice, legno con venatura, zona in verde acqua, ombra che sfuma), js/scena-movimento.js (home: 4 pose con lo scorrimento). Home controllata a 390 e 1440: ok, 0 errori.
+  - "Dove ti fa male?" in 3D (caricato in fondo a js/dove.js). Prova del 6/12 sera con la scheda grafica vera: trascinamento col mouse (1440) e col dito (390) ok, tocco sulla coscia → "Ginocchio" ok, 60 fps, suggerimento corto sul telefono che non copre più "Davanti". Il blocco della prova precedente era colpa dell'emulazione SwiftShader (lentissima), non del sito. Per non appesantire: il controllo "zona coperta" (raggi) si fa solo a manichino fermo.
+  - Immagini ferme delle pose in assets/3d/posa-N-600/-1000.webp (fatte con fotografa()).
+  - PROVE: usare Playwright con chromium.launch({ channel: 'chromium' }) → usa la GPU del Mac (Metal). Mai SwiftShader (lentissimo).
+  - Colonna vertebrale (facoltativa): da valutare dopo la fase 5.
+- [x] 5. Agendo preparato e spento: js/agendo.js + ponte in fondo a js/prenota.js. Provato con un Firebase finto (scratchpad/finto + tools/agendo.mjs): 6 casi ok. Istruzioni per accenderlo in DECISIONI.md.
 - [ ] 6. Revisione da art director (390/768/1440), almeno 10 difetti corretti, ricontrollo testi sanitari
 - [ ] 7. Playwright veloce su Chromium (max 6 minuti)
 - [ ] 8. Pubblicazione: repository pubblico, Pages, verifica online
@@ -29,7 +30,7 @@ Cartella: ~/Desktop/SITI WEB DI PROVA/demo servizi/demo-fisioterapia. Repository
 - Video apertura in assets/video (orizzontale e verticale, MP4 + WebM + locandine), originale 4K in _video-originali.
 - Texture legno Poly Haven in assets/3d, originali in _texture-originali.
 - Caratteri in fonts/, librerie in js/vendor.
-- Strumenti di lavoro (provini Pexels, codifica video): /private/tmp/claude-501/s/661390386181/scratchpad/tools (temporanei).
+- Strumenti di lavoro (provini Pexels, codifica video, prove Playwright): /private/tmp/claude-501/s/661390386181/scratchpad/tools, copiati in /private/tmp/claude-501/s/369618908837/scratchpad/tools (temporanei: tocco.mjs = prova manichino, home.mjs = home, foto3d.mjs = immagini ferme).
 
 ## Come è fatto (per riprendere)
 - Parti comuni (testata, menu, piè di pagina, barra, foglio prenotazione) in _parti/. Dopo ogni modifica: `node _strumenti/parti.mjs` le copia in tutte le pagine (tra <!-- @nome --> e <!-- /@nome -->).
