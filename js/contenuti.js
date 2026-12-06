@@ -75,13 +75,54 @@
   /* ---------- Trattamenti: schede e listino ---------- */
   var listino = document.querySelector('[data-listino]');
   if (listino) {
+    /* Colonna vertebrale (categoria con "colonna" in config.js): subito l'immagine ferma,
+       poi il 3D (js/colonna.js) quando la sezione si avvicina. x e y = posizione di ogni
+       tratto nell'immagine ferma, in % (da fotografaColonna). */
+    var TRATTI = [
+      { id: 'cervicale', nome: 'Cervicale', sotto: '7 vertebre', lato: 'sinistra', x: 49.15, y: 12.9 },
+      { id: 'dorsale', nome: 'Dorsale', sotto: '12 vertebre', lato: 'destra', x: 51.65, y: 33.85 },
+      { id: 'lombare', nome: 'Lombare', sotto: '5 vertebre', lato: 'sinistra', x: 47.84, y: 60.38 },
+      { id: 'sacro', nome: 'Sacro', sotto: '5 vertebre unite', lato: 'destra', x: 51.94, y: 74.76 }
+    ];
+    var colonnaHtml = function (k) {
+      return '<figure class="colonna" data-colonna data-entra>' +
+        '<div class="colonna__testo"><p class="occhiello">' + esc(k.occhiello) + '</p><h3>' + esc(k.titolo) + '</h3><p>' + esc(k.testo) + '</p></div>' +
+        '<div class="colonna__palco" data-colonna-palco>' +
+        '<img class="colonna__ferma" src="assets/3d/colonna-600.webp" srcset="assets/3d/colonna-600.webp 600w, assets/3d/colonna-1000.webp 1000w" sizes="(min-width: 1024px) 400px, 88vw" width="1000" height="1000" alt="" loading="lazy">' +
+        '<canvas class="colonna__tela" aria-hidden="true"></canvas>' +
+        '<svg class="colonna__linee" aria-hidden="true" focusable="false">' +
+        TRATTI.map(function (t) { return '<line data-linea="' + t.id + '" x1="' + (t.lato === 'sinistra' ? 37 : 63) + '%" y1="' + t.y + '%" x2="' + t.x + '%" y2="' + t.y + '%"/>'; }).join('') +
+        TRATTI.map(function (t) { return '<circle class="anello" data-segno="' + t.id + '" cx="' + t.x + '%" cy="' + t.y + '%" r="5.5"/><circle class="centro" data-segno="' + t.id + '" cx="' + t.x + '%" cy="' + t.y + '%" r="2"/>'; }).join('') +
+        '</svg><ul class="colonna__nomi" aria-label="I tratti della colonna">' +
+        TRATTI.map(function (t) { return '<li class="a-' + t.lato + '" data-tratto="' + t.id + '" style="--y:' + t.y + '%"><strong>' + t.nome + '</strong> <small>' + t.sotto + '</small></li>'; }).join('') +
+        '</ul></div>' +
+        '<figcaption class="sr-only">Modello stilizzato di colonna vertebrale in ceramica bianca, con i tratti cervicale, dorsale, lombare e sacro.</figcaption></figure>';
+    };
+    var avviaColonna = function () {
+      var fig = listino.querySelector('[data-colonna]');
+      if (!fig || FC.ridotto() || !window.IntersectionObserver || !window.ResizeObserver) return;
+      try {
+        var gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !navigator.webdriver });
+        if (!gl) return;
+        var perdi = gl.getExtension('WEBGL_lose_context');
+        if (perdi) perdi.loseContext();
+      } catch (e) { return; }
+      var io3 = new IntersectionObserver(function (v) {
+        if (!v[0].isIntersecting) return;
+        io3.disconnect();
+        import(new URL('js/colonna.js?v=1', document.baseURI).href).then(function (m) { return m.avviaColonna(fig); })
+          .catch(function (err) { console.warn('Colonna 3D non disponibile: resta l’immagine ferma.', err); });
+      }, { rootMargin: '300px 0px' });
+      io3.observe(fig);
+    };
+
     var schede = document.querySelector('[data-schede]');
     schede.innerHTML = C.categorie.map(function (c, i) {
       return '<a class="scheda" href="#' + c.id + '"' + (i ? '' : ' aria-current="true"') + '>' + esc(c.nome) + '</a>';
     }).join('');
     listino.innerHTML = C.categorie.map(function (c, i) {
       var n = c.trattamenti.length;
-      return '<section class="categoria' + (c.foto ? '' : ' categoria--senza-foto') + '" id="' + c.id + '" aria-labelledby="cat-' + c.id + '">' +
+      return '<section class="categoria' + (c.foto ? '' : ' categoria--senza-foto') + (c.colonna ? ' categoria--colonna' : '') + '" id="' + c.id + '" aria-labelledby="cat-' + c.id + '">' +
         '<div class="categoria__lato"><div class="categoria__testa">' +
         '<p class="occhiello occhiello--num"><span class="num">' + String(i + 1).padStart(2, '0') + '</span> · ' + n + (n === 1 ? ' trattamento' : ' trattamenti') + '</p>' +
         '<h2 id="cat-' + c.id + '" data-righe>' + esc(c.nome) + '</h2><p>' + esc(c.intro) + '</p></div>' +
@@ -94,8 +135,9 @@
             '<p class="voce__prezzo">' + (t.sedute ? '' : '<small>da</small>') + FC.euro(t.prezzo) + '</p></div>' +
             meta(t) + '<p>' + esc(t.descrizione) + '</p>' +
             '<div class="voce__azioni">' + pulsanteAggiungi(t) + '</div></li>';
-        }).join('') + '</ul></section>';
+        }).join('') + '</ul>' + (c.colonna ? colonnaHtml(c.colonna) : '') + '</section>';
     }).join('');
+    avviaColonna();
 
     // Scheda attiva mentre si scorre (senza spostare la pagina in verticale)
     var link = Array.prototype.slice.call(schede.querySelectorAll('a'));

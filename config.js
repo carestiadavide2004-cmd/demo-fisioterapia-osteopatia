@@ -140,6 +140,12 @@ window.CONFIG = {
       fotoHome: "osteopatia-bacino", fotoHomePos: "34% 50%",
       fotoHomeAlt: "Le mani dell’osteopata sul bacino di una paziente sdraiata su un fianco",
       intro: "Un approccio manuale che osserva il corpo nel suo insieme.",
+      /* Piccola colonna vertebrale in 3D sotto i trattamenti, solo descrittiva. Per toglierla cancella questa voce. */
+      colonna: {
+        occhiello: "Per orientarsi",
+        titolo: "La colonna vertebrale",
+        testo: "Dal collo al bacino, quattro tratti che lavorano insieme. Nella visita osteopatica si osserva come si muove tutta la colonna, non un solo punto."
+      },
       trattamenti: [
         { id: "prima-visita-osteo", nome: "Prima visita osteopatica", durata: 60, prezzo: 70,
           descrizione: "Colloquio, osservazione della postura e del movimento, test manuali. Se indicato, il primo trattamento si svolge nella stessa seduta." },

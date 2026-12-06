@@ -867,6 +867,42 @@ html:has(.schede) { scroll-padding-top: calc(var(--testata-h) + 84px); }
 }
 .categoria--senza-foto .categoria__foto { display: none; }
 
+/* Colonna vertebrale in ceramica (Osteopatia): immagine ferma, poi il 3D (js/colonna.js) */
+.colonna { margin: 0; background: #fff; border: 1px solid var(--filo); border-radius: 22px; overflow: hidden; display: grid; }
+.colonna__testo { padding: 22px 20px 0; }
+.colonna__testo h3 { font-size: var(--fs-h3); margin-top: 2px; }
+.colonna__testo p:not(.occhiello) { color: var(--ink-tenue); font-size: var(--fs-piccolo); margin-top: 8px; max-width: 44ch; }
+.colonna__palco {
+  position: relative; aspect-ratio: 1; margin: 14px; border-radius: 16px; overflow: hidden; contain: layout paint;
+  background: radial-gradient(90% 70% at 50% 58%, #FBF8F3 0%, #F1EAE0 60%, #E6DDD0 100%);
+}
+.colonna__ferma, .colonna__tela, .colonna__linee { position: absolute; inset: 0; width: 100%; height: 100%; }
+.colonna__ferma { transition: opacity .6s var(--ease) .15s; }
+.colonna__tela { opacity: 0; transition: opacity .6s var(--ease); }
+.colonna__palco.is-3d .colonna__tela { opacity: 1; }
+.colonna__palco.is-3d .colonna__ferma { opacity: 0; }
+.colonna__linee { overflow: visible; pointer-events: none; }
+.colonna__linee line { stroke: var(--acqua); stroke-width: 1; opacity: .5; }
+.colonna__linee .anello { fill: rgba(250, 247, 242, .85); stroke: var(--acqua); stroke-width: 1.5; }
+.colonna__linee .centro { fill: var(--acqua); }
+.colonna__nomi { list-style: none; padding: 0; margin: 0; }
+.colonna__nomi li { position: absolute; top: var(--y); display: grid; line-height: 1.2; white-space: nowrap; }
+.colonna__nomi .a-sinistra { left: 37%; transform: translate(-100%, -50%); text-align: right; padding-right: 6px; }
+.colonna__nomi .a-destra { left: 63%; transform: translate(0, -50%); padding-left: 6px; }
+.colonna__palco.is-3d .colonna__nomi li { left: 0; top: 0; will-change: transform; }
+.colonna__nomi strong { font-size: .875rem; font-weight: 650; color: var(--ink); }
+.colonna__nomi small { font-size: .75rem; color: var(--ink-tenue); }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .colonna { grid-template-columns: 1fr 1.1fr; align-items: center; }
+  .colonna__testo { padding: 28px 0 28px 28px; }
+}
+@media (min-width: 1024px) {
+  .categoria--colonna { row-gap: 20px; }
+  .categoria--colonna .categoria__lato { grid-row: span 2; }
+  .colonna { grid-column: 2; grid-template-columns: 1fr 1.25fr; align-items: center; }
+  .colonna__testo { padding: 28px 0 28px 28px; }
+}
+
 /* ==========================================================================
    DOVE TI FA MALE?
    ========================================================================== */

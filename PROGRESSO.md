@@ -19,7 +19,7 @@ Cartella: ~/Desktop/SITI WEB DI PROVA/demo servizi/demo-fisioterapia. Repository
   - "Dove ti fa male?" in 3D (caricato in fondo a js/dove.js). Prova del 6/12 sera con la scheda grafica vera: trascinamento col mouse (1440) e col dito (390) ok, tocco sulla coscia → "Ginocchio" ok, 60 fps, suggerimento corto sul telefono che non copre più "Davanti". Il blocco della prova precedente era colpa dell'emulazione SwiftShader (lentissima), non del sito. Per non appesantire: il controllo "zona coperta" (raggi) si fa solo a manichino fermo.
   - Immagini ferme delle pose in assets/3d/posa-N-600/-1000.webp (fatte con fotografa()).
   - PROVE: usare Playwright con chromium.launch({ channel: 'chromium' }) → usa la GPU del Mac (Metal). Mai SwiftShader (lentissimo).
-  - Colonna vertebrale (facoltativa): da valutare dopo la fase 5.
+  - Colonna vertebrale (facoltativa) FATTA: js/colonna.js, scheda sotto i trattamenti di Osteopatia (trattamenti.html), testi in config.js → categorie[osteopatia].colonna. Immagini ferme assets/3d/colonna-600/-1000.webp (posizioni delle etichette in js/contenuti.js → TRATTI, da rifare con tools/colonna-foto.mjs se cambia la forma). 60 fps, si carica solo vicino alla sezione.
 - [x] 5. Agendo preparato e spento: js/agendo.js + ponte in fondo a js/prenota.js. Provato con un Firebase finto (scratchpad/finto + tools/agendo.mjs): 6 casi ok. Istruzioni per accenderlo in DECISIONI.md.
 - [ ] 6. Revisione da art director (390/768/1440), almeno 10 difetti corretti, ricontrollo testi sanitari
 - [ ] 7. Playwright veloce su Chromium (max 6 minuti)
