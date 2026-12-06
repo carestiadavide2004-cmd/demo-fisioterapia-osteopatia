@@ -907,6 +907,7 @@ html:has(.schede) { scroll-padding-top: calc(var(--testata-h) + 84px); }
 .punto[aria-pressed="true"]::before { background: radial-gradient(circle, var(--carta) 0 3px, var(--acqua) 4px); transform: scale(1.25); }
 .punto[aria-pressed="true"]::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1px solid var(--acqua); animation: respiro 2.4s var(--ease-io) infinite; }
 .punto.is-dietro { opacity: 0; pointer-events: none; }
+[data-punti-3d] .punto { transition: opacity .25s var(--ease); will-change: transform; }
 .punto__nome { position: absolute; left: 50%; top: calc(100% - 6px); transform: translateX(-50%); font-size: .75rem; font-weight: 650; white-space: nowrap; background: rgba(250, 247, 242, .92); border-radius: 999px; padding: 2px 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .punto:hover .punto__nome, .punto:focus-visible .punto__nome, .punto[aria-pressed="true"] .punto__nome { opacity: 1; }
 /* Figura 2D (riserva) */

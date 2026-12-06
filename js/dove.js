@@ -172,4 +172,24 @@
     },
     spegni3D: function () { stato.tre = null; dove.classList.remove('is-3d'); vista(stato.vista); }
   };
+
+  /* ---------- Il manichino 3D (js/manichino.js): arriva dopo, se il dispositivo lo regge ---------- */
+  (function () {
+    if (FC.ridotto() || !window.IntersectionObserver || !window.ResizeObserver) return;
+    try {
+      var gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !navigator.webdriver });
+      if (!gl) return;
+      var perdi = gl.getExtension('WEBGL_lose_context');
+      if (perdi) perdi.loseContext();
+    } catch (e) { return; }
+    var parti = function () {
+      import(new URL('js/manichino.js?v=1', document.baseURI).href).then(function (m) {
+        return m.avviaDove({ dove: dove, palco: palco, tela: dove.querySelector('[data-tela]'), punti: dove.querySelector('[data-punti-3d]'), FCdove: window.FCdove });
+      }).catch(function (err) {
+        console.warn('Manichino 3D non disponibile: resta la figura 2D.', err);
+        if (stato.tre) window.FCdove.spegni3D();
+      });
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(parti, { timeout: 1500 }); else setTimeout(parti, 500);
+  })();
 })();
