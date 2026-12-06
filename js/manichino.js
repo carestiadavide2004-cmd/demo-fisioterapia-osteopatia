@@ -564,13 +564,15 @@ export async function avviaDove({ dove, palco: box, tela, punti, FCdove }) {
     }
     inquadra(S, cur.fuoco, cur.scala, cur.cx, cur.cy);
     S.renderer.render(S.scena, S.camera);
-    // pallini delle zone
+    // pallini delle zone. Mentre il manichino si muove basta sapere da che parte guardano;
+    // il controllo esatto (la zona è coperta da un'altra parte del corpo?) si fa quando si ferma.
+    const fermo = !(muove || (trascina && trascina.mosso));
     for (const z of FCdove.ZONE) {
       const b = bottoni[z.id], { an, dot } = migliore(S, z.id);
       if (!an) continue;
       aSchermo(S, an.o, sp);
       const fuori = sp.x < 8 || sp.x > S.W - 8 || sp.y < 8 || sp.y > S.H - 8;
-      const via = fuori || dot < 0.12 || nascosto(S, an.o);
+      const via = fuori || (fermo ? dot < 0.12 || nascosto(S, an.o) : dot < 0.25);
       b.classList.toggle('is-dietro', via);
       b.tabIndex = via ? -1 : 0;
       if (!via) b.style.transform = `translate3d(${sp.x.toFixed(1)}px, ${sp.y.toFixed(1)}px, 0)`;
