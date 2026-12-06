@@ -26,7 +26,10 @@ Cartella: ~/Desktop/SITI WEB DI PROVA/demo servizi/demo-fisioterapia. Repository
   - Trattamenti al telefono: da 10.500 a circa 9.300 px.
   - Testi: due ritocchi prudenti ("cosa è emerso dai test" al posto di "i risultati"; "un solo metodo" al posto di "un unico metodo"). Nessuna promessa, superlativo, recensione o numero di pazienti.
   - La fascia vuota dopo la hero nelle foto a pagina intera è solo un effetto della foto (sezione 3D "sticky"): dal vero scorre bene.
-- [ ] 7. Playwright veloce su Chromium (max 6 minuti)
+- [x] 7. Playwright veloce su Chromium (max 6 minuti): 38 controlli su 38 in 60 secondi (tools/fase7.mjs).
+  - 8 pagine a 390 e 1440: 0 errori, noindex, niente scorrimento laterale, nessuna richiesta esterna, 0 cookie. Prenotazione → messaggio WhatsApp giusto (393240806426), privacy obbligatoria, zona per il domicilio. Dove ti fa male? 3D (computer e telefono) e 2D. Mappa: niente prima del clic, tessere OpenStreetMap dopo. robots.txt, ?v= su CSS e JS, nessun campo per dati di salute.
+  - Trovato e corretto: nella versione 2D (movimento ridotto) il manichino era più alto del riquadro e ginocchio e caviglia finivano sotto la nota (css: .figura2d con righe definite).
+  - Pesi stimati con la compressione di GitHub Pages, telefono: home circa 1,7 MB (video 1,2 MB, 3D circa 260 KB); Dove ti fa male? circa 460 KB (3D circa 210 KB).
 - [ ] 8. Pubblicazione: repository pubblico, Pages, verifica online
 
 ## Materiali pronti
