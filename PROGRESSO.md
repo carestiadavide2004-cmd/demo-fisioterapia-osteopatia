@@ -1,0 +1,34 @@
+# Progresso — demo "Fulcro – Fisioterapia e Osteopatia"
+
+Brief completo: messaggio iniziale della sessione del 6/12/2026 (copiato in sintesi qui sotto). Se ti fermi, riparti da qui.
+Cartella: ~/Desktop/SITI WEB DI PROVA/demo servizi/demo-fisioterapia. Repository previsto: carestiadavide2004-cmd/demo-fisioterapia-osteopatia (pubblico, GitHub Pages).
+
+## Riferimenti letti (non modificati)
+- Velia (demo-centro-estetico): carrello, foglio, Agendo (js/agendo.js), 3D con Three.js locale.
+- preventivatore-edile/per-imprese.html: struttura della pagina per i titolari.
+- Agendo (~/Desktop/WEB-APP DI PROVA/app prenotazioni): tipo "fisioterapista" = modalità privacy obbligatoria (niente note, mai), preavviso modello 12 h.
+- Studio Riflesso: collegamento Agendo con idSalone (Velia usa lo slug: si segue Velia).
+- Nova Pod: Three.js 0.169, RoomEnvironment, ombra morbida con gradiente, scorrimento "sticky" con avanzamento smorzato, etichette proiettate.
+
+## Fasi
+- [x] 1. Nome controllato (ok), DIREZIONE.md, config.js, base comune (stili, componenti)
+- [x] 2. Home e Trattamenti con prenotazione completa (WhatsApp) — la sezione 3D della home per ora mostra le pose ferme (immagini in fase 4)
+- [ ] 3. Dove ti fa male? (prima 2D, poi 3D), Prima visita, Lo studio, per-studi, privacy, 404
+- [ ] 4. 3D: manichino, 4 pose nella home, versione interattiva, controllo qualità (max 3 giri); poi colonna vertebrale se c'è tempo
+- [ ] 5. Agendo preparato e spento
+- [ ] 6. Revisione da art director (390/768/1440), almeno 10 difetti corretti, ricontrollo testi sanitari
+- [ ] 7. Playwright veloce su Chromium (max 6 minuti)
+- [ ] 8. Pubblicazione: repository pubblico, Pages, verifica online
+
+## Materiali pronti
+- Foto Pexels scelte e convertite (assets/img), originali in _foto-originali (non in git). Codici in credits.md.
+- Video apertura in assets/video (orizzontale e verticale, MP4 + WebM + locandine), originale 4K in _video-originali.
+- Texture legno Poly Haven in assets/3d, originali in _texture-originali.
+- Caratteri in fonts/, librerie in js/vendor.
+- Strumenti di lavoro (provini Pexels, codifica video): /private/tmp/claude-501/s/661390386181/scratchpad/tools (temporanei).
+
+## Come è fatto (per riprendere)
+- Parti comuni (testata, menu, piè di pagina, barra, foglio prenotazione) in _parti/. Dopo ogni modifica: `node _strumenti/parti.mjs` le copia in tutte le pagine (tra <!-- @nome --> e <!-- /@nome -->).
+- css/style.css unico. JS: config.js → js/comune.js (dati, ora italiana, finestre) → js/contenuti.js (listino, ambiti, team) → js/prenota.js (carrello, foglio, WhatsApp; aggancio Agendo con window.FCagendo) → js/movimento.js (GSAP).
+- La sezione 3D della home parte in "movimento--fermo" (immagini ferme): js/scena-movimento.js (fase 4) la accende.
+- Prova veloce prenotazione: script in scratchpad (prova-pren.mjs). Risultato 6/12: messaggio WhatsApp corretto, zona obbligatoria per il domicilio, nessun errore in console.

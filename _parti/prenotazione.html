@@ -1,0 +1,74 @@
+<dialog class="foglio" id="prenotazione" aria-labelledby="pren-titolo">
+  <span class="foglio__maniglia" aria-hidden="true"></span>
+  <div class="foglio__testa">
+    <h2 id="pren-titolo">La tua prenotazione</h2>
+    <button class="chiudi" type="button" data-chiudi aria-label="Chiudi la prenotazione"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-chiudi"/></svg></button>
+  </div>
+  <form class="foglio__corpo" data-modulo-pren novalidate>
+    <div class="vuoto" data-vuoto>
+      <h3 class="titolo-vuoto">Da dove vuoi iniziare?</h3>
+      <p>Se è la prima volta, inizia da una prima visita: ascoltiamo, valutiamo e ti spieghiamo cosa proponiamo.</p>
+      <ul class="collegati" data-vuoto-scelte></ul>
+      <div class="azioni"><a class="link-freccia" href="trattamenti.html">Vedi tutti i trattamenti <svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-freccia"/></svg></a></div>
+    </div>
+
+    <div data-pieno hidden>
+      <section class="blocco" aria-labelledby="pren-riep">
+        <h3 class="blocco__titolo" id="pren-riep">Riepilogo</h3>
+        <ul class="righe" data-voci-pren></ul>
+        <div class="totali">
+          <div><span>Durata</span><span data-t-durata></span></div>
+          <div class="grande"><span>Totale indicativo</span><span data-t-prezzo></span></div>
+          <p class="nota">Il prezzo finale lo conferma lo studio<span data-solo-demo>. In questa demo i prezzi sono di esempio</span>.</p>
+        </div>
+      </section>
+
+      <section class="blocco" data-blocco-zona hidden>
+        <div class="campo">
+          <label for="f-zona">Zona per la seduta a domicilio</label>
+          <select id="f-zona" data-zona><option value="">Scegli la zona</option></select>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-giorno">
+        <h3 class="blocco__titolo" id="pren-giorno">Giorno</h3>
+        <p class="nota-agendo" data-nota-agendo hidden></p>
+        <div class="giorni" role="radiogroup" aria-labelledby="pren-giorno" data-giorni></div>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-ora">
+        <h3 class="blocco__titolo" id="pren-ora">Orario <small data-aiuto-durata></small></h3>
+        <div class="ore" role="radiogroup" aria-labelledby="pren-ora" data-ore></div>
+        <p class="aiuto" data-aiuto-orario></p>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-dati">
+        <h3 class="blocco__titolo" id="pren-dati">I tuoi dati</h3>
+        <div class="campo">
+          <label for="f-nome">Nome e cognome</label>
+          <input id="f-nome" name="nome" autocomplete="name" maxlength="80" required>
+        </div>
+        <div class="campo">
+          <label for="f-tel">Telefono <small>per confermare l’appuntamento</small></label>
+          <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
+        </div>
+        <label class="consenso"><input type="checkbox" data-privacy required><span>Ho letto l’<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</span></label>
+        <p class="dati-nota">I dati inviati servono solo per rispondere alla tua richiesta. Leggi l’<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</p>
+        <p class="salute-nota"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-info"/></svg><span>Non serve scrivere sintomi o informazioni sulla salute: ne parliamo in visita.</span></p>
+      </section>
+    </div>
+
+    <div class="fatto" data-fatto hidden tabindex="-1">
+      <div class="fatto__segno"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-spunta"/></svg></div>
+      <h3 data-fatto-titolo>Richiesta inviata</h3>
+      <p data-fatto-testo></p>
+      <dl data-fatto-riepilogo></dl>
+      <div class="azioni"><button class="btn btn--linea btn--largo" type="button" data-chiudi>Chiudi</button></div>
+    </div>
+  </form>
+  <div class="foglio__piede" data-piede hidden>
+    <p class="errore" data-errore role="alert"></p>
+    <button class="btn btn--pieno btn--largo" type="button" data-invia><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg><span data-invia-testo>Invia la richiesta su WhatsApp</span></button>
+    <p class="nota" data-invia-nota>Si apre WhatsApp con il messaggio già scritto: controlla e premi invia.</p>
+  </div>
+</dialog>

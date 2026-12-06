@@ -1,0 +1,7 @@
+_foto-originali/
+_video-originali/
+_controllo/
+_render/
+.DS_Store
+node_modules/
+_texture-originali/
