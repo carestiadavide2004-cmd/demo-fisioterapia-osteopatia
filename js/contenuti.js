@@ -59,6 +59,13 @@
     }
   }
 
+  /* ---------- Durata e prezzo di un trattamento dentro un testo ---------- */
+  document.querySelectorAll('[data-tratt-info]').forEach(function (el) {
+    var x = FC.trattamento(el.getAttribute('data-tratt-info'));
+    if (!x) { el.hidden = true; return; }
+    el.innerHTML = '<span class="cifra__nome">' + esc(x.t.nome) + '</span> · ' + FC.durata(x.t.durata) + ' · ' + FC.prezzoTesto(x.t) + (C.demo ? '<span class="sr-only"> (valore di esempio)</span>' : '');
+  });
+
   /* ---------- Testi della prima visita (FAQ e pagina) ---------- */
   document.querySelectorAll('[data-pv]').forEach(function (el) {
     var v = (C.primaVisita || {})[el.getAttribute('data-pv')];

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dove ti fa male? · Fulcro – Fisioterapia e Osteopatia (demo)</title>
+<meta name="description" content="Tocca la zona del manichino: informazioni generali sui fastidi più comuni di quella zona e i trattamenti collegati. Non sostituisce una visita.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Dove ti fa male? · Fulcro (demo)">
+<meta property="og:description" content="Tocca una zona del manichino di legno e scopri come lavoriamo. Non sostituisce una visita.">
+<meta property="og:image" content="https://carestiadavide2004-cmd.github.io/demo-fisioterapia-osteopatia/og.jpg">
+<link rel="preload" href="fonts/ss4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ahn-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=1">
+<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('movimento-on');setTimeout(function(){if(!window.FC_MOV)d.classList.remove('movimento-on')},4000)}})(document.documentElement)</script>
+<script src="config.js?v=1" defer></script>
+<script src="js/comune.js?v=1" defer></script>
+<script src="js/contenuti.js?v=1" defer></script>
+<script src="js/prenota.js?v=1" defer></script>
+<script src="js/dove.js?v=1" defer></script>
+<script src="js/vendor/gsap.min.js?v=1" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=1" defer></script>
+<script src="js/vendor/SplitText.min.js?v=1" defer></script>
+<script src="js/movimento.js?v=1" defer></script>
+</head>
+<body>
+<!-- @testata -->
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata" data-testata>
+  <div class="testata__in">
+    <a class="logo" href="index.html" aria-label="Fulcro, Fisioterapia e Osteopatia: vai alla home">
+      <svg class="logo__segno" aria-hidden="true"><use href="img/icone.svg?v=1#i-fulcro"/></svg>
+      <span class="logo__nome" data-cfg="nome">Fulcro</span>
+      <span class="logo__sotto">Fisioterapia<br>e Osteopatia</span>
+      <span class="logo__demo" data-solo-demo>Demo</span>
+    </a>
+    <nav class="nav" aria-label="Pagine principali">
+      <a href="trattamenti.html">Trattamenti</a>
+      <a href="dove-ti-fa-male.html" aria-current="page">Dove ti fa male?</a>
+      <a href="prima-visita.html">Prima visita</a>
+      <a href="studio.html">Lo studio</a>
+    </nav>
+    <div class="testata__destra">
+      <a class="testata__tel" data-tel href="tel:+393240806426"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-tel"/></svg><span data-cfg="telefono">324 080 6426</span></a>
+      <button class="btn btn--linea btn--piccolo testata__prenota" type="button" data-apri-prenotazione>Prenota</button>
+      <button class="menu-btn" type="button" data-apri-menu aria-haspopup="dialog" aria-controls="menu">Menu <span class="menu-btn__linee" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+<!-- /@testata -->
+
+<main id="contenuto" class="pagina">
+  <header class="pagina-testa pagina-testa--corta">
+    <div class="contenitore">
+      <p class="briciole"><a href="index.html">Home</a> / Dove ti fa male?</p>
+      <p class="occhiello">Dove ti fa male?</p>
+      <h1 data-righe>Tocca la zona in cui senti fastidio.</h1>
+      <p class="attacco">Per ogni zona trovi informazioni generali e i trattamenti collegati. Non è una diagnosi: per capire cosa succede serve una visita.</p>
+    </div>
+  </header>
+
+  <div class="contenitore dove" data-dove>
+    <div class="dove__palco" data-palco>
+      <canvas class="dove__tela" data-tela aria-hidden="true"></canvas>
+      <div class="punti" data-punti-3d></div>
+      <div class="figura2d" data-figura2d>
+        <div class="figura2d__corpo" data-corpo2d>
+          <svg class="manichino2d" viewBox="0 0 240 560" role="img" aria-labelledby="m2-titolo" data-svg2d><title id="m2-titolo">Manichino di legno visto da davanti</title><defs>
+<linearGradient id="m2-legno" x1="0" x2="1"><stop offset="0" stop-color="#BF9262"/><stop offset=".42" stop-color="#E8CDA6"/><stop offset=".7" stop-color="#D8B587"/><stop offset="1" stop-color="#B78959"/></linearGradient>
+<radialGradient id="m2-sfera" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#EED8B6"/><stop offset=".6" stop-color="#D2AB7C"/><stop offset="1" stop-color="#A97C4D"/></radialGradient>
+<radialGradient id="m2-testa" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#F0DBBB"/><stop offset=".55" stop-color="#DDBC90"/><stop offset="1" stop-color="#B58858"/></radialGradient>
+<linearGradient id="m2-base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9B98F"/><stop offset="1" stop-color="#A57B4E"/></linearGradient>
+<radialGradient id="m2-alone"><stop offset="0" stop-color="#2E8077" stop-opacity=".62"/><stop offset=".5" stop-color="#2E8077" stop-opacity=".22"/><stop offset="1" stop-color="#2E8077" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="120" cy="541" rx="92" ry="8" fill="#1C2523" opacity=".09"/><rect x="44" y="520" width="152" height="15" rx="7.5" fill="url(#m2-base)"/><rect x="118.5" y="250" width="3" height="272" fill="#9DA5A1"/><path d="M93.0 267.8L94.0 373.8A8 8 0 0 0 110.0 374.2L115.0 268.2A11 11 0 0 0 93.0 267.8Z" fill="url(#m2-legno)"/><path d="M93.0 386.0L95.5 484.0A5.5 5.5 0 0 0 106.5 484.0L109.0 386.0A8 8 0 0 0 93.0 386.0Z" fill="url(#m2-legno)"/><ellipse cx="100" cy="509" rx="10" ry="11" fill="url(#m2-legno)"/><circle cx="101" cy="490" r="6" fill="url(#m2-sfera)"/><circle cx="101" cy="380" r="9.5" fill="url(#m2-sfera)"/><circle cx="95" cy="380" r="1.7" fill="#8F9894" stroke="#E9ECEA" stroke-width=".5"/><circle cx="105" cy="262" r="11" fill="url(#m2-sfera)"/><path d="M125.0 268.2L130.0 374.2A8 8 0 0 0 146.0 373.8L147.0 267.8A11 11 0 0 0 125.0 268.2Z" fill="url(#m2-legno)"/><path d="M131.0 386.0L133.5 484.0A5.5 5.5 0 0 0 144.5 484.0L147.0 386.0A8 8 0 0 0 131.0 386.0Z" fill="url(#m2-legno)"/><ellipse cx="140" cy="509" rx="10" ry="11" fill="url(#m2-legno)"/><circle cx="139" cy="490" r="6" fill="url(#m2-sfera)"/><circle cx="139" cy="380" r="9.5" fill="url(#m2-sfera)"/><circle cx="145" cy="380" r="1.7" fill="#8F9894" stroke="#E9ECEA" stroke-width=".5"/><circle cx="135" cy="262" r="11" fill="url(#m2-sfera)"/><path d="M96 210C106 203 134 203 144 210C153 228 150 251 138 261C128 268 112 268 102 261C90 251 87 228 96 210Z" fill="url(#m2-legno)"/><ellipse cx="120" cy="197" rx="19" ry="11" fill="url(#m2-sfera)"/><path d="M120 92C151 92 161 108 159 131C157 158 147 183 120 187C93 183 83 158 81 131C79 108 89 92 120 92Z" fill="url(#m2-legno)"/><path d="M69.5 111.1L63.0 185.2A7 7 0 0 0 77.0 186.8L86.5 112.9A8.5 8.5 0 0 0 69.5 111.1Z" fill="url(#m2-legno)"/><path d="M61.0 195.3L56.5 255.5A5.5 5.5 0 0 0 67.5 256.5L75.0 196.7A7 7 0 0 0 61.0 195.3Z" fill="url(#m2-legno)"/><ellipse cx="59" cy="283" rx="8.5" ry="17" transform="rotate(6 59 283)" fill="url(#m2-legno)"/><circle cx="61" cy="260" r="5.5" fill="url(#m2-sfera)"/><circle cx="69" cy="190" r="8" fill="url(#m2-sfera)"/><circle cx="64" cy="190" r="1.6" fill="#8F9894" stroke="#E9ECEA" stroke-width=".5"/><circle cx="80" cy="108" r="11" fill="url(#m2-sfera)"/><path d="M153.5 112.9L163.0 186.8A7 7 0 0 0 177.0 185.2L170.5 111.1A8.5 8.5 0 0 0 153.5 112.9Z" fill="url(#m2-legno)"/><path d="M165.0 196.7L172.5 256.5A5.5 5.5 0 0 0 183.5 255.5L179.0 195.3A7 7 0 0 0 165.0 196.7Z" fill="url(#m2-legno)"/><ellipse cx="181" cy="283" rx="8.5" ry="17" transform="rotate(-6 181 283)" fill="url(#m2-legno)"/><circle cx="179" cy="260" r="5.5" fill="url(#m2-sfera)"/><circle cx="171" cy="190" r="8" fill="url(#m2-sfera)"/><circle cx="176" cy="190" r="1.6" fill="#8F9894" stroke="#E9ECEA" stroke-width=".5"/><circle cx="160" cy="108" r="11" fill="url(#m2-sfera)"/><path d="M113.0 70.0L112.5 98.0A7.5 7.5 0 0 0 127.5 98.0L127.0 70.0A7 7 0 0 0 113.0 70.0Z" fill="url(#m2-legno)"/><ellipse cx="120" cy="48" rx="21" ry="28" fill="url(#m2-testa)"/><g class="m2-dietro" data-solo-dietro><circle cx="120" cy="100.0" r="1.8" fill="#A8794A" opacity=".55"/><circle cx="120" cy="111.5" r="1.8" fill="#A8794A" opacity=".55"/><circle cx="120" cy="123.0" r="1.8" fill="#A8794A" opacity=".55"/><circle cx="120" cy="134.5" r="1.8" fill="#A8794A" opacity=".55"/><circle cx="120" cy="146.0" r="1.8" fill="#A8794A" opacity=".55"/><circle cx="120" cy="157.5" r="1.8" fill="#A8794A" opacity=".55"/><circle cx="120" cy="169.0" r="1.8" fill="#A8794A" opacity=".55"/><circle cx="120" cy="180.5" r="1.8" fill="#A8794A" opacity=".55"/><circle cx="120" cy="192.0" r="1.8" fill="#A8794A" opacity=".55"/><circle cx="120" cy="203.5" r="1.8" fill="#A8794A" opacity=".55"/><circle cx="120" cy="215.0" r="1.8" fill="#A8794A" opacity=".55"/><circle cx="120" cy="226.5" r="1.8" fill="#A8794A" opacity=".55"/><circle cx="120" cy="238.0" r="1.8" fill="#A8794A" opacity=".55"/><path d="M96 112C92 124 94 138 104 146M144 112C148 124 146 138 136 146" fill="none" stroke="#A8794A" stroke-width="1.2" stroke-linecap="round" opacity=".45"/></g><circle class="m2-alone" data-alone cx="120" cy="100" r="36" fill="url(#m2-alone)"/></svg>
+          <div class="punti2d" data-punti-2d></div>
+        </div>
+      </div>
+      <div class="dove__vista" role="group" aria-label="Vista del manichino">
+        <button type="button" data-vista="davanti" aria-pressed="true">Davanti</button>
+        <button type="button" data-vista="dietro" aria-pressed="false">Dietro</button>
+      </div>
+      <p class="dove__aiuto" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-ruota"/></svg>Trascina per girare il manichino</p>
+      <p class="dove__nota"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-info"/></svg>Queste informazioni non sostituiscono una visita.</p>
+    </div>
+
+    <div class="dove__lato">
+      <div class="dove__elenco">
+        <p class="zone-elenco-titolo" id="zone-titolo">Oppure scegli dall’elenco</p>
+        <ul class="zone-elenco" aria-labelledby="zone-titolo" data-zone-elenco></ul>
+      </div>
+      <aside class="pannello pannello--foglio" data-pannello aria-labelledby="zona-titolo" tabindex="-1">
+        <button class="chiudi pannello__chiudi" type="button" data-chiudi-pannello aria-label="Chiudi le informazioni"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-chiudi"/></svg></button>
+        <div class="pannello__vuoto" data-pannello-vuoto>
+          <h2>Scegli una zona</h2>
+          <p>Tocca un punto sul manichino o una voce dell’elenco: qui trovi cosa sapere e quali trattamenti sono collegati.</p>
+        </div>
+        <div data-pannello-zona hidden>
+          <p class="occhiello">La zona</p>
+          <h2 id="zona-titolo" data-zona-nome></h2>
+          <p class="pannello__testo" data-zona-testo></p>
+          <p class="pannello__sicurezza"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-info"/></svg>Queste informazioni non sostituiscono una visita.</p>
+          <h3>Trattamenti collegati</h3>
+          <ul class="collegati" data-zona-trattamenti></ul>
+          <div class="azioni">
+            <button class="btn btn--pieno btn--largo" type="button" data-prenota-visita><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-cal"/></svg>Prenota la prima visita</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <section class="sezione sezione--lino" aria-labelledby="titolo-tutto">
+    <div class="contenitore due-col">
+      <div>
+        <p class="occhiello">Il corpo è uno solo</p>
+        <h2 class="titolo-sez" id="titolo-tutto" data-righe>Non trovi la tua zona?</h2>
+        <p class="attacco">Nella prima visita ascoltiamo la tua storia e osserviamo il movimento di tutto il corpo, non solo il punto in cui senti fastidio.</p>
+        <div class="azioni">
+          <a class="btn btn--linea" href="prima-visita.html">Come funziona la prima visita</a>
+          <a class="btn btn--linea" data-wa href="https://wa.me/393240806426" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg>Scrivici</a>
+        </div>
+      </div>
+      <div class="riquadro">
+        <h3>Quando rivolgersi prima al medico</h3>
+        <p>Se il dolore è forte e improvviso, compare dopo un trauma importante o è accompagnato da febbre, formicolii che aumentano, perdita di forza o altri sintomi che ti preoccupano, contatta prima il tuo medico. In caso di urgenza chiama il 112.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @piede -->
+<footer class="piede">
+  <div class="contenitore">
+    <div class="piede__alto">
+      <div class="piede__marchio">
+        <a class="logo" href="index.html" aria-label="Fulcro: vai alla home">
+          <svg class="logo__segno" aria-hidden="true"><use href="img/icone.svg?v=1#i-fulcro"/></svg>
+          <span class="logo__nome" data-cfg="nome">Fulcro</span>
+        </a>
+        <p>Fisioterapia e osteopatia a <span data-cfg="citta">Pescara</span>, su appuntamento.</p>
+        <p class="piede__avviso">Le informazioni del sito non sostituiscono una visita.</p>
+      </div>
+      <div class="piede__colonne">
+        <div>
+          <h2>Contatti</h2>
+          <ul>
+            <li data-cfg="indirizzoCompleto">Via Esempio 12, 65121 Pescara (PE)</li>
+            <li><a data-tel href="tel:+393240806426"><span data-cfg="telefono">324 080 6426</span></a></li>
+            <li><a data-wa href="https://wa.me/393240806426" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a data-email href="mailto:info@esempio.it"><span data-cfg="email">info@esempio.it</span></a></li>
+            <li data-social="instagram"><span>Instagram</span></li>
+            <li data-social="facebook"><span>Facebook</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Orari</h2>
+          <ul class="orari" data-orari></ul>
+          <p><span class="stato" data-stato>Orari dello studio</span></p>
+        </div>
+        <div>
+          <h2>Pagine</h2>
+          <ul>
+            <li><a href="trattamenti.html">Trattamenti e prezzi</a></li>
+            <li><a href="dove-ti-fa-male.html" aria-current="page">Dove ti fa male?</a></li>
+            <li><a href="prima-visita.html">La prima visita</a></li>
+            <li><a href="studio.html">Lo studio e il team</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li data-solo-demo><a href="per-studi.html">Per gli studi: come funziona</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="piede__legale">
+      <p data-legale>Nome dello studio S.r.l. – Nome Cognome, Fisioterapista – Iscrizione all’Albo n. 0000 – P.IVA 00000000000 – Sede: Via Esempio 12, Pescara</p>
+      <p data-direttore>Direttore sanitario: Nome Cognome</p>
+      <p data-solo-demo>Progetto dimostrativo: nome, dati, prezzi e immagini sono di esempio.</p>
+    </div>
+  </div>
+</footer>
+<!-- /@piede -->
+<!-- @menu -->
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu__in">
+    <div class="menu__testa">
+      <a class="logo" href="index.html" aria-label="Fulcro: vai alla home">
+        <svg class="logo__segno" aria-hidden="true"><use href="img/icone.svg?v=1#i-fulcro"/></svg>
+        <span class="logo__nome" data-cfg="nome">Fulcro</span>
+      </a>
+      <button class="menu__chiudi" type="button" data-chiudi aria-label="Chiudi il menu"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-chiudi"/></svg></button>
+    </div>
+    <ul class="menu__lista">
+      <li><a href="index.html"><span class="num">01</span>Home</a></li>
+      <li><a href="trattamenti.html"><span class="num">02</span>Trattamenti e prezzi</a></li>
+      <li><a href="dove-ti-fa-male.html" aria-current="page"><span class="num">03</span>Dove ti fa male?</a></li>
+      <li><a href="prima-visita.html"><span class="num">04</span>La prima visita</a></li>
+      <li><a href="studio.html"><span class="num">05</span>Lo studio e il team</a></li>
+    </ul>
+    <div class="menu__piede">
+      <p class="menu__stato"><span class="stato" data-stato>Orari dello studio</span></p>
+      <button class="btn btn--pieno btn--largo" type="button" data-prenota-visita>Prenota la prima visita</button>
+      <a class="btn btn--linea btn--largo" data-wa href="https://wa.me/393240806426" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg>Scrivici su WhatsApp</a>
+      <a class="btn btn--linea btn--largo" data-tel href="tel:+393240806426"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-tel"/></svg>Chiama <span data-cfg="telefono">324 080 6426</span></a>
+    </div>
+  </div>
+</dialog>
+<!-- /@menu -->
+<!-- @prenotazione -->
+<dialog class="foglio" id="prenotazione" aria-labelledby="pren-titolo">
+  <span class="foglio__maniglia" aria-hidden="true"></span>
+  <div class="foglio__testa">
+    <h2 id="pren-titolo">La tua prenotazione</h2>
+    <button class="chiudi" type="button" data-chiudi aria-label="Chiudi la prenotazione"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-chiudi"/></svg></button>
+  </div>
+  <form class="foglio__corpo" data-modulo-pren novalidate>
+    <div class="vuoto" data-vuoto>
+      <h3 class="titolo-vuoto">Da dove vuoi iniziare?</h3>
+      <p>Se è la prima volta, inizia da una prima visita: ascoltiamo, valutiamo e ti spieghiamo cosa proponiamo.</p>
+      <ul class="collegati" data-vuoto-scelte></ul>
+      <div class="azioni"><a class="link-freccia" href="trattamenti.html">Vedi tutti i trattamenti <svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-freccia"/></svg></a></div>
+    </div>
+
+    <div data-pieno hidden>
+      <section class="blocco" aria-labelledby="pren-riep">
+        <h3 class="blocco__titolo" id="pren-riep">Riepilogo</h3>
+        <ul class="righe" data-voci-pren></ul>
+        <div class="totali">
+          <div><span>Durata</span><span data-t-durata></span></div>
+          <div class="grande"><span>Totale indicativo</span><span data-t-prezzo></span></div>
+          <p class="nota">Il prezzo finale lo conferma lo studio<span data-solo-demo>. In questa demo i prezzi sono di esempio</span>.</p>
+        </div>
+      </section>
+
+      <section class="blocco" data-blocco-zona hidden>
+        <div class="campo">
+          <label for="f-zona">Zona per la seduta a domicilio</label>
+          <select id="f-zona" data-zona><option value="">Scegli la zona</option></select>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-giorno">
+        <h3 class="blocco__titolo" id="pren-giorno">Giorno</h3>
+        <p class="nota-agendo" data-nota-agendo hidden></p>
+        <div class="giorni" role="radiogroup" aria-labelledby="pren-giorno" data-giorni></div>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-ora">
+        <h3 class="blocco__titolo" id="pren-ora">Orario <small data-aiuto-durata></small></h3>
+        <div class="ore" role="radiogroup" aria-labelledby="pren-ora" data-ore></div>
+        <p class="aiuto" data-aiuto-orario></p>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-dati">
+        <h3 class="blocco__titolo" id="pren-dati">I tuoi dati</h3>
+        <div class="campo">
+          <label for="f-nome">Nome e cognome</label>
+          <input id="f-nome" name="nome" autocomplete="name" maxlength="80" required>
+        </div>
+        <div class="campo">
+          <label for="f-tel">Telefono <small>per confermare l’appuntamento</small></label>
+          <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
+        </div>
+        <label class="consenso"><input type="checkbox" data-privacy required><span>Ho letto l’<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</span></label>
+        <p class="dati-nota">I dati inviati servono solo per rispondere alla tua richiesta. Leggi l’<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</p>
+        <p class="salute-nota"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-info"/></svg><span>Non serve scrivere sintomi o informazioni sulla salute: ne parliamo in visita.</span></p>
+      </section>
+    </div>
+
+    <div class="fatto" data-fatto hidden tabindex="-1">
+      <div class="fatto__segno"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-spunta"/></svg></div>
+      <h3 data-fatto-titolo>Richiesta inviata</h3>
+      <p data-fatto-testo></p>
+      <dl data-fatto-riepilogo></dl>
+      <div class="azioni"><button class="btn btn--linea btn--largo" type="button" data-chiudi>Chiudi</button></div>
+    </div>
+  </form>
+  <div class="foglio__piede" data-piede hidden>
+    <p class="errore" data-errore role="alert"></p>
+    <button class="btn btn--pieno btn--largo" type="button" data-invia><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg><span data-invia-testo>Invia la richiesta su WhatsApp</span></button>
+    <p class="nota" data-invia-nota>Si apre WhatsApp con il messaggio già scritto: controlla e premi invia.</p>
+  </div>
+</dialog>
+<!-- /@prenotazione -->
+<!-- @barra -->
+<div class="barra" data-barra>
+  <div class="barra__azioni">
+    <a data-tel href="tel:+393240806426"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-tel"/></svg>Chiama</a>
+    <a data-wa href="https://wa.me/393240806426" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg>WhatsApp</a>
+    <button class="barra__prenota" type="button" data-apri-prenotazione>Prenota</button>
+  </div>
+  <button class="barra__carrello" type="button" data-apri-prenotazione data-barra-carrello hidden>
+    <span class="conta" data-b-numero>0</span>
+    <span class="barra__testi"><strong>Vedi la tua prenotazione</strong><span data-b-riassunto></span></span>
+    <span class="barra__totale" data-b-totale></span>
+    <span class="barra__freccia" aria-hidden="true"><svg class="ic"><use href="img/icone.svg?v=1#i-freccia"/></svg></span>
+  </button>
+</div>
+<div class="avviso" id="avviso" role="status" aria-live="polite"></div>
+<!-- /@barra -->
+</body>
+</html>

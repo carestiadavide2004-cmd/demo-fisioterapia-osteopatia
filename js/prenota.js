@@ -285,9 +285,11 @@
     if (ap) {
       e.preventDefault();
       if (pv) {
-        var id2 = pv.getAttribute('data-prenota-visita') || P.trattamentoPrimaVisita;
+        // con un trattamento indicato si aggiunge quello; altrimenti la prima visita, se manca
+        var esplicito = pv.getAttribute('data-prenota-visita');
         var giaVisita = voci.some(function (v) { return v.indexOf('prima-visita') === 0; });
-        if (!giaVisita) cambia(id2, true, true);
+        if (esplicito) { if (voci.indexOf(esplicito) === -1) cambia(esplicito, true, true); }
+        else if (!giaVisita) cambia(P.trattamentoPrimaVisita, true, true);
       }
       var menu = ap.closest('dialog');
       if (menu && menu !== foglio) FC.chiudi(menu).then(apriFoglio); else apriFoglio();
@@ -317,7 +319,7 @@
   aggiornaPulsanti();
   aggiornaBarra();
   window.FCpren = {
-    voci: function () { return voci.slice(); }, cambia: cambia, apri: apriFoglio,
+    voci: function () { return voci.slice(); }, cambia: cambia, apri: apriFoglio, aggiorna: aggiornaPulsanti,
     giorni: giorni, orari: orariPer, messaggio: messaggioWa, stato: function () { return { giorno: pren.giorno, ora: pren.ora }; }
   };
 })();

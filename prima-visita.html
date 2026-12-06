@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La prima visita · Fulcro – Fisioterapia e Osteopatia (demo)</title>
+<meta name="description" content="Come si svolge la prima visita di fisioterapia o osteopatia: quanto dura, cosa portare, se serve la prescrizione. Dati di esempio.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="La prima visita · Fulcro (demo)">
+<meta property="og:description" content="Quanto dura, come si svolge e cosa portare.">
+<meta property="og:image" content="https://carestiadavide2004-cmd.github.io/demo-fisioterapia-osteopatia/og.jpg">
+<link rel="preload" href="fonts/ss4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ahn-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=1">
+<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('movimento-on');setTimeout(function(){if(!window.FC_MOV)d.classList.remove('movimento-on')},4000)}})(document.documentElement)</script>
+<script src="config.js?v=1" defer></script>
+<script src="js/comune.js?v=1" defer></script>
+<script src="js/contenuti.js?v=1" defer></script>
+<script src="js/prenota.js?v=1" defer></script>
+<script src="js/vendor/gsap.min.js?v=1" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=1" defer></script>
+<script src="js/vendor/SplitText.min.js?v=1" defer></script>
+<script src="js/movimento.js?v=1" defer></script>
+</head>
+<body>
+<!-- @testata -->
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata" data-testata>
+  <div class="testata__in">
+    <a class="logo" href="index.html" aria-label="Fulcro, Fisioterapia e Osteopatia: vai alla home">
+      <svg class="logo__segno" aria-hidden="true"><use href="img/icone.svg?v=1#i-fulcro"/></svg>
+      <span class="logo__nome" data-cfg="nome">Fulcro</span>
+      <span class="logo__sotto">Fisioterapia<br>e Osteopatia</span>
+      <span class="logo__demo" data-solo-demo>Demo</span>
+    </a>
+    <nav class="nav" aria-label="Pagine principali">
+      <a href="trattamenti.html">Trattamenti</a>
+      <a href="dove-ti-fa-male.html">Dove ti fa male?</a>
+      <a href="prima-visita.html" aria-current="page">Prima visita</a>
+      <a href="studio.html">Lo studio</a>
+    </nav>
+    <div class="testata__destra">
+      <a class="testata__tel" data-tel href="tel:+393240806426"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-tel"/></svg><span data-cfg="telefono">324 080 6426</span></a>
+      <button class="btn btn--linea btn--piccolo testata__prenota" type="button" data-apri-prenotazione>Prenota</button>
+      <button class="menu-btn" type="button" data-apri-menu aria-haspopup="dialog" aria-controls="menu">Menu <span class="menu-btn__linee" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+<!-- /@testata -->
+
+<main id="contenuto" class="pagina">
+  <header class="pagina-testa">
+    <div class="contenitore">
+      <p class="briciole"><a href="index.html">Home</a> / Prima visita</p>
+      <p class="occhiello">La prima visita</p>
+      <h1 data-righe>Cosa aspettarsi dalla prima visita.</h1>
+      <p class="attacco">Dura circa un’ora. Ti ascoltiamo, osserviamo come ti muovi e ti spieghiamo cosa proponiamo. Senza fretta, e decidi tu se iniziare.</p>
+      <div class="cifre">
+        <span class="cifra"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-orologio"/></svg><span data-tratt-info="prima-visita-fisio">Prima visita fisioterapica</span></span>
+        <span class="cifra"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-orologio"/></svg><span data-tratt-info="prima-visita-osteo">Prima visita osteopatica</span></span>
+      </div>
+      <p class="nota-demo" data-solo-demo>Durate e prezzi sono valori di esempio della demo</p>
+    </div>
+  </header>
+
+  <div class="contenitore">
+    <figure class="foto foto--larga" data-tenda>
+      <img src="assets/img/colloquio-appunti-800.webp" srcset="assets/img/colloquio-appunti-800.webp 800w, assets/img/colloquio-appunti-1600.webp 1600w" sizes="(min-width: 1280px) 1280px, 100vw" alt="Scrivania dello studio con un computer portatile e un foglio per gli appunti del colloquio" width="1600" height="1063" fetchpriority="high">
+      <figcaption class="etichetta-foto" data-solo-demo>Immagine di esempio</figcaption>
+    </figure>
+  </div>
+
+  <section class="sezione" aria-labelledby="titolo-come">
+    <div class="contenitore visita visita--inversa">
+      <div>
+        <div class="testa-sez">
+          <p class="occhiello">Come si svolge</p>
+          <h2 class="titolo-sez" id="titolo-come" data-righe>Quattro passi, con calma.</h2>
+          <p class="attacco">Ogni passo serve a capire meglio la tua situazione. Puoi fare domande in qualsiasi momento.</p>
+        </div>
+        <div class="passi passi--chiari" data-passi-visita>
+          <span class="passi__riempi" aria-hidden="true"></span>
+          <ol class="passi__lista">
+            <li class="passo">
+              <span class="passo__giuntura" aria-hidden="true"></span>
+              <span class="passo__num">Passo 1</span>
+              <h3>Colloquio e anamnesi</h3>
+              <p>Ci racconti cosa ti porta da noi: da quando, in quali momenti lo senti, cosa hai già provato. Parliamo anche di lavoro, sport e abitudini. Se hai referti o esami, li guardiamo insieme.</p>
+            </li>
+            <li class="passo">
+              <span class="passo__giuntura" aria-hidden="true"></span>
+              <span class="passo__num">Passo 2</span>
+              <h3>Valutazione</h3>
+              <p>Osserviamo postura e movimento, poi facciamo alcuni test di mobilità, forza ed equilibrio. Ti chiediamo di muoverti come fai di solito: niente di faticoso.</p>
+            </li>
+            <li class="passo">
+              <span class="passo__giuntura" aria-hidden="true"></span>
+              <span class="passo__num">Passo 3</span>
+              <h3>Piano di trattamento</h3>
+              <p>Ti spieghiamo con parole semplici cosa abbiamo osservato e cosa proponiamo: tecniche, numero indicativo di sedute, esercizi. Se pensiamo che serva prima un parere medico, te lo diciamo.</p>
+            </li>
+            <li class="passo">
+              <span class="passo__giuntura" aria-hidden="true"></span>
+              <span class="passo__num">Passo 4</span>
+              <h3>Trattamento ed esercizi</h3>
+              <p>Se indicato, si inizia già nella stessa seduta. Ti lasciamo pochi esercizi da fare a casa, spiegati passo per passo, e fissiamo insieme il prossimo appuntamento.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <figure class="foto visita__foto" data-tenda>
+        <img src="assets/img/valutazione-flessione-800.webp" srcset="assets/img/valutazione-flessione-800.webp 800w, assets/img/valutazione-flessione-1600.webp 1600w" sizes="(min-width: 1024px) 40vw, 100vw" alt="La fisioterapista osserva una paziente che si piega in avanti" width="1600" height="1067" loading="lazy" style="object-position: 40% 50%">
+        <figcaption class="etichetta-foto" data-solo-demo>Immagine di esempio</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sezione sezione--lino" aria-labelledby="titolo-portare">
+    <div class="contenitore due-col">
+      <figure class="foto foto--43" data-tenda>
+        <img src="assets/img/abbigliamento-comodo-800.webp" srcset="assets/img/abbigliamento-comodo-800.webp 800w, assets/img/abbigliamento-comodo-1600.webp 1600w" sizes="(min-width: 1024px) 45vw, 100vw" alt="Piedi scalzi sul parquet chiaro dello studio" width="1600" height="1067" loading="lazy">
+        <figcaption class="etichetta-foto" data-solo-demo>Immagine di esempio</figcaption>
+      </figure>
+      <div>
+        <p class="occhiello">Cosa portare</p>
+        <h2 class="titolo-sez" id="titolo-portare" data-righe>Poche cose, utili.</h2>
+        <ul class="lista-segni">
+          <li><span><strong>Referti ed esami</strong>, se li hai: radiografie, ecografie, risonanze, lettere di dimissione. Bastano anche le foto sul telefono.</span></li>
+          <li><span><strong>L’elenco dei farmaci</strong> che prendi in questo periodo.</span></li>
+          <li><span><strong>Abbigliamento comodo</strong>: pantaloncini o leggings e una maglietta. Puoi cambiarti in studio.</span></li>
+          <li><span><strong>La prescrizione del medico</strong>, solo se ce l’hai o se serve per la tua assicurazione.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione" aria-labelledby="titolo-domande-pv">
+    <div class="contenitore">
+      <div class="testa-sez">
+        <p class="occhiello">Da sapere</p>
+        <h2 class="titolo-sez" id="titolo-domande-pv" data-righe>Prescrizione, disdette, dopo la visita.</h2>
+      </div>
+      <ul class="vantaggi vantaggi--tre" data-sequenza>
+        <li data-entra>
+          <span class="num">01</span>
+          <h3>Serve la prescrizione?</h3>
+          <p data-pv="prescrizione"></p>
+          <p class="segnaposto" data-pv="prescrizioneNota" data-solo-demo></p>
+        </li>
+        <li data-entra>
+          <span class="num">02</span>
+          <h3>Se non puoi venire</h3>
+          <p data-pv="disdetta"></p>
+        </li>
+        <li data-entra>
+          <span class="num">03</span>
+          <h3>Dopo la prima visita</h3>
+          <p>Ti diciamo cosa abbiamo osservato e, se serve, ti proponiamo un percorso con un numero indicativo di sedute. Puoi pensarci con calma prima di decidere.</p>
+        </li>
+      </ul>
+      <p class="avviso-salute"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-info"/></svg><span>Le informazioni del sito non sostituiscono una visita. Se hai un dolore forte e improvviso, dopo un trauma importante o con febbre, formicolii che aumentano o perdita di forza, rivolgiti prima al tuo medico.</span></p>
+    </div>
+  </section>
+
+  <section class="sezione chiamata sezione--lino" aria-labelledby="titolo-prenota-pv">
+    <span class="chiamata__anello" aria-hidden="true"></span>
+    <div class="contenitore">
+      <p class="occhiello">Prenota</p>
+      <h2 class="titolo-sez" id="titolo-prenota-pv" data-righe>Scegli la prima visita.</h2>
+      <p class="attacco">Fisioterapica o osteopatica: se non sai quale scegliere, scrivici e ti consigliamo.</p>
+      <div class="azioni">
+        <button class="btn btn--pieno" type="button" data-prenota-visita="prima-visita-fisio"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-cal"/></svg>Prima visita fisioterapica</button>
+        <button class="btn btn--linea" type="button" data-prenota-visita="prima-visita-osteo">Prima visita osteopatica</button>
+      </div>
+      <p class="chiamata__contatti">Oppure chiama il <a data-tel href="tel:+393240806426"><span data-cfg="telefono">324 080 6426</span></a> · <a data-wa href="https://wa.me/393240806426" target="_blank" rel="noopener">scrivici su WhatsApp</a></p>
+    </div>
+  </section>
+</main>
+
+<!-- @piede -->
+<footer class="piede">
+  <div class="contenitore">
+    <div class="piede__alto">
+      <div class="piede__marchio">
+        <a class="logo" href="index.html" aria-label="Fulcro: vai alla home">
+          <svg class="logo__segno" aria-hidden="true"><use href="img/icone.svg?v=1#i-fulcro"/></svg>
+          <span class="logo__nome" data-cfg="nome">Fulcro</span>
+        </a>
+        <p>Fisioterapia e osteopatia a <span data-cfg="citta">Pescara</span>, su appuntamento.</p>
+        <p class="piede__avviso">Le informazioni del sito non sostituiscono una visita.</p>
+      </div>
+      <div class="piede__colonne">
+        <div>
+          <h2>Contatti</h2>
+          <ul>
+            <li data-cfg="indirizzoCompleto">Via Esempio 12, 65121 Pescara (PE)</li>
+            <li><a data-tel href="tel:+393240806426"><span data-cfg="telefono">324 080 6426</span></a></li>
+            <li><a data-wa href="https://wa.me/393240806426" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a data-email href="mailto:info@esempio.it"><span data-cfg="email">info@esempio.it</span></a></li>
+            <li data-social="instagram"><span>Instagram</span></li>
+            <li data-social="facebook"><span>Facebook</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Orari</h2>
+          <ul class="orari" data-orari></ul>
+          <p><span class="stato" data-stato>Orari dello studio</span></p>
+        </div>
+        <div>
+          <h2>Pagine</h2>
+          <ul>
+            <li><a href="trattamenti.html">Trattamenti e prezzi</a></li>
+            <li><a href="dove-ti-fa-male.html">Dove ti fa male?</a></li>
+            <li><a href="prima-visita.html" aria-current="page">La prima visita</a></li>
+            <li><a href="studio.html">Lo studio e il team</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li data-solo-demo><a href="per-studi.html">Per gli studi: come funziona</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="piede__legale">
+      <p data-legale>Nome dello studio S.r.l. – Nome Cognome, Fisioterapista – Iscrizione all’Albo n. 0000 – P.IVA 00000000000 – Sede: Via Esempio 12, Pescara</p>
+      <p data-direttore>Direttore sanitario: Nome Cognome</p>
+      <p data-solo-demo>Progetto dimostrativo: nome, dati, prezzi e immagini sono di esempio.</p>
+    </div>
+  </div>
+</footer>
+<!-- /@piede -->
+<!-- @menu -->
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu__in">
+    <div class="menu__testa">
+      <a class="logo" href="index.html" aria-label="Fulcro: vai alla home">
+        <svg class="logo__segno" aria-hidden="true"><use href="img/icone.svg?v=1#i-fulcro"/></svg>
+        <span class="logo__nome" data-cfg="nome">Fulcro</span>
+      </a>
+      <button class="menu__chiudi" type="button" data-chiudi aria-label="Chiudi il menu"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-chiudi"/></svg></button>
+    </div>
+    <ul class="menu__lista">
+      <li><a href="index.html"><span class="num">01</span>Home</a></li>
+      <li><a href="trattamenti.html"><span class="num">02</span>Trattamenti e prezzi</a></li>
+      <li><a href="dove-ti-fa-male.html"><span class="num">03</span>Dove ti fa male?</a></li>
+      <li><a href="prima-visita.html" aria-current="page"><span class="num">04</span>La prima visita</a></li>
+      <li><a href="studio.html"><span class="num">05</span>Lo studio e il team</a></li>
+    </ul>
+    <div class="menu__piede">
+      <p class="menu__stato"><span class="stato" data-stato>Orari dello studio</span></p>
+      <button class="btn btn--pieno btn--largo" type="button" data-prenota-visita>Prenota la prima visita</button>
+      <a class="btn btn--linea btn--largo" data-wa href="https://wa.me/393240806426" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg>Scrivici su WhatsApp</a>
+      <a class="btn btn--linea btn--largo" data-tel href="tel:+393240806426"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-tel"/></svg>Chiama <span data-cfg="telefono">324 080 6426</span></a>
+    </div>
+  </div>
+</dialog>
+<!-- /@menu -->
+<!-- @prenotazione -->
+<dialog class="foglio" id="prenotazione" aria-labelledby="pren-titolo">
+  <span class="foglio__maniglia" aria-hidden="true"></span>
+  <div class="foglio__testa">
+    <h2 id="pren-titolo">La tua prenotazione</h2>
+    <button class="chiudi" type="button" data-chiudi aria-label="Chiudi la prenotazione"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-chiudi"/></svg></button>
+  </div>
+  <form class="foglio__corpo" data-modulo-pren novalidate>
+    <div class="vuoto" data-vuoto>
+      <h3 class="titolo-vuoto">Da dove vuoi iniziare?</h3>
+      <p>Se è la prima volta, inizia da una prima visita: ascoltiamo, valutiamo e ti spieghiamo cosa proponiamo.</p>
+      <ul class="collegati" data-vuoto-scelte></ul>
+      <div class="azioni"><a class="link-freccia" href="trattamenti.html">Vedi tutti i trattamenti <svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-freccia"/></svg></a></div>
+    </div>
+
+    <div data-pieno hidden>
+      <section class="blocco" aria-labelledby="pren-riep">
+        <h3 class="blocco__titolo" id="pren-riep">Riepilogo</h3>
+        <ul class="righe" data-voci-pren></ul>
+        <div class="totali">
+          <div><span>Durata</span><span data-t-durata></span></div>
+          <div class="grande"><span>Totale indicativo</span><span data-t-prezzo></span></div>
+          <p class="nota">Il prezzo finale lo conferma lo studio<span data-solo-demo>. In questa demo i prezzi sono di esempio</span>.</p>
+        </div>
+      </section>
+
+      <section class="blocco" data-blocco-zona hidden>
+        <div class="campo">
+          <label for="f-zona">Zona per la seduta a domicilio</label>
+          <select id="f-zona" data-zona><option value="">Scegli la zona</option></select>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-giorno">
+        <h3 class="blocco__titolo" id="pren-giorno">Giorno</h3>
+        <p class="nota-agendo" data-nota-agendo hidden></p>
+        <div class="giorni" role="radiogroup" aria-labelledby="pren-giorno" data-giorni></div>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-ora">
+        <h3 class="blocco__titolo" id="pren-ora">Orario <small data-aiuto-durata></small></h3>
+        <div class="ore" role="radiogroup" aria-labelledby="pren-ora" data-ore></div>
+        <p class="aiuto" data-aiuto-orario></p>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-dati">
+        <h3 class="blocco__titolo" id="pren-dati">I tuoi dati</h3>
+        <div class="campo">
+          <label for="f-nome">Nome e cognome</label>
+          <input id="f-nome" name="nome" autocomplete="name" maxlength="80" required>
+        </div>
+        <div class="campo">
+          <label for="f-tel">Telefono <small>per confermare l’appuntamento</small></label>
+          <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
+        </div>
+        <label class="consenso"><input type="checkbox" data-privacy required><span>Ho letto l’<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</span></label>
+        <p class="dati-nota">I dati inviati servono solo per rispondere alla tua richiesta. Leggi l’<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</p>
+        <p class="salute-nota"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-info"/></svg><span>Non serve scrivere sintomi o informazioni sulla salute: ne parliamo in visita.</span></p>
+      </section>
+    </div>
+
+    <div class="fatto" data-fatto hidden tabindex="-1">
+      <div class="fatto__segno"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-spunta"/></svg></div>
+      <h3 data-fatto-titolo>Richiesta inviata</h3>
+      <p data-fatto-testo></p>
+      <dl data-fatto-riepilogo></dl>
+      <div class="azioni"><button class="btn btn--linea btn--largo" type="button" data-chiudi>Chiudi</button></div>
+    </div>
+  </form>
+  <div class="foglio__piede" data-piede hidden>
+    <p class="errore" data-errore role="alert"></p>
+    <button class="btn btn--pieno btn--largo" type="button" data-invia><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg><span data-invia-testo>Invia la richiesta su WhatsApp</span></button>
+    <p class="nota" data-invia-nota>Si apre WhatsApp con il messaggio già scritto: controlla e premi invia.</p>
+  </div>
+</dialog>
+<!-- /@prenotazione -->
+<!-- @barra -->
+<div class="barra" data-barra>
+  <div class="barra__azioni">
+    <a data-tel href="tel:+393240806426"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-tel"/></svg>Chiama</a>
+    <a data-wa href="https://wa.me/393240806426" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg>WhatsApp</a>
+    <button class="barra__prenota" type="button" data-apri-prenotazione>Prenota</button>
+  </div>
+  <button class="barra__carrello" type="button" data-apri-prenotazione data-barra-carrello hidden>
+    <span class="conta" data-b-numero>0</span>
+    <span class="barra__testi"><strong>Vedi la tua prenotazione</strong><span data-b-riassunto></span></span>
+    <span class="barra__totale" data-b-totale></span>
+    <span class="barra__freccia" aria-hidden="true"><svg class="ic"><use href="img/icone.svg?v=1#i-freccia"/></svg></span>
+  </button>
+</div>
+<div class="avviso" id="avviso" role="status" aria-live="polite"></div>
+<!-- /@barra -->
+</body>
+</html>

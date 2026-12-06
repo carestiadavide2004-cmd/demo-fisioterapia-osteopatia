@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy · Fulcro – Fisioterapia e Osteopatia (demo)</title>
+<meta name="description" content="Informativa privacy: quali dati raccogliamo, perché, per quanto tempo, servizi esterni e diritti. Il sito non usa cookie.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Privacy · Fulcro (demo)">
+<meta property="og:description" content="Come usiamo i tuoi dati. Nessun cookie.">
+<meta property="og:image" content="https://carestiadavide2004-cmd.github.io/demo-fisioterapia-osteopatia/og.jpg">
+<link rel="preload" href="fonts/ss4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ahn-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=1">
+<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('movimento-on');setTimeout(function(){if(!window.FC_MOV)d.classList.remove('movimento-on')},4000)}})(document.documentElement)</script>
+<script src="config.js?v=1" defer></script>
+<script src="js/comune.js?v=1" defer></script>
+<script src="js/contenuti.js?v=1" defer></script>
+<script src="js/prenota.js?v=1" defer></script>
+<script src="js/vendor/gsap.min.js?v=1" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=1" defer></script>
+<script src="js/vendor/SplitText.min.js?v=1" defer></script>
+<script src="js/movimento.js?v=1" defer></script>
+</head>
+<body>
+<!-- @testata -->
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata" data-testata>
+  <div class="testata__in">
+    <a class="logo" href="index.html" aria-label="Fulcro, Fisioterapia e Osteopatia: vai alla home">
+      <svg class="logo__segno" aria-hidden="true"><use href="img/icone.svg?v=1#i-fulcro"/></svg>
+      <span class="logo__nome" data-cfg="nome">Fulcro</span>
+      <span class="logo__sotto">Fisioterapia<br>e Osteopatia</span>
+      <span class="logo__demo" data-solo-demo>Demo</span>
+    </a>
+    <nav class="nav" aria-label="Pagine principali">
+      <a href="trattamenti.html">Trattamenti</a>
+      <a href="dove-ti-fa-male.html">Dove ti fa male?</a>
+      <a href="prima-visita.html">Prima visita</a>
+      <a href="studio.html">Lo studio</a>
+    </nav>
+    <div class="testata__destra">
+      <a class="testata__tel" data-tel href="tel:+393240806426"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-tel"/></svg><span data-cfg="telefono">324 080 6426</span></a>
+      <button class="btn btn--linea btn--piccolo testata__prenota" type="button" data-apri-prenotazione>Prenota</button>
+      <button class="menu-btn" type="button" data-apri-menu aria-haspopup="dialog" aria-controls="menu">Menu <span class="menu-btn__linee" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+<!-- /@testata -->
+
+<main id="contenuto" class="pagina">
+  <header class="pagina-testa">
+    <div class="contenitore">
+      <p class="briciole"><a href="index.html">Home</a> / Privacy</p>
+      <p class="occhiello">Informativa privacy</p>
+      <h1>Come usiamo i tuoi dati.</h1>
+      <p class="attacco">In breve: chiediamo solo quello che serve per fissare un appuntamento, non chiediamo informazioni sulla salute e il sito non usa cookie.</p>
+      <p class="nota-demo" data-solo-demo>Informativa di esempio della demo: va completata e verificata con i dati reali dello studio</p>
+    </div>
+  </header>
+
+  <div class="contenitore sezione sezione--stacco">
+    <div class="prosa">
+      <h2>1. Chi è il titolare</h2>
+      <p>Il titolare del trattamento è <strong data-cfg-legale="nomeStudio">Nome dello studio S.r.l.</strong>, con sede in <span data-cfg-legale="sede">Via Esempio 12, 65121 Pescara (PE)</span>, P.IVA <span data-cfg-legale="piva">00000000000</span>.</p>
+      <p>Per qualsiasi domanda sui tuoi dati scrivi a <a data-email-privacy href="mailto:privacy@esempio.it">privacy@esempio.it</a> oppure alla PEC <span data-cfg-legale="pec">studio@pec.esempio.it</span>.</p>
+
+      <h2>2. Quali dati raccogliamo</h2>
+      <ul>
+        <li><strong>Richiesta di prenotazione</strong>: nome e cognome, numero di telefono, trattamenti scelti, giorno e ora. Per la fisioterapia a domicilio anche la zona (non l’indirizzo).</li>
+        <li><strong>Messaggi</strong> che ci invii su WhatsApp, per telefono o per email.</li>
+        <li><strong>Dati tecnici</strong> di navigazione (per esempio l’indirizzo IP) che il servizio di hosting registra per motivi di sicurezza.</li>
+      </ul>
+      <div class="riquadro">
+        <h3>Nessun dato sulla salute dal sito</h3>
+        <p>Il modulo di prenotazione non chiede sintomi, disturbi o diagnosi, e ti chiediamo di non scriverli nei messaggi. Le informazioni sulla salute si raccolgono solo in studio, durante la visita, con un’informativa dedicata.</p>
+      </div>
+      <p>Il sito ricorda nel tuo browser i trattamenti che hai scelto (memoria locale), solo per non perderli passando da una pagina all’altra. Non è un cookie, resta sul tuo dispositivo e non ci viene inviato. Si cancella svuotando i dati del sito dal browser.</p>
+
+      <h2>3. Perché li usiamo e su quale base</h2>
+      <ul>
+        <li><strong>Rispondere alla tua richiesta e gestire l’appuntamento</strong>: è necessario per dare seguito a una tua richiesta (art. 6.1.b del Regolamento UE 2016/679, “GDPR”).</li>
+        <li><strong>Obblighi di legge</strong>, per esempio fiscali e di fatturazione (art. 6.1.c GDPR).</li>
+        <li><strong>Sicurezza del sito</strong> e prevenzione degli abusi: legittimo interesse del titolare (art. 6.1.f GDPR).</li>
+      </ul>
+      <p>Non usiamo i tuoi dati per pubblicità e non li vendiamo a nessuno.</p>
+
+      <h2>4. Per quanto tempo li conserviamo</h2>
+      <ul>
+        <li>Richieste che non diventano un appuntamento: il tempo necessario a rispondere, e comunque non oltre 12 mesi.</li>
+        <li>Dati legati agli appuntamenti e alla fatturazione: per il tempo previsto dalla legge (di regola 10 anni per i documenti fiscali).</li>
+        <li>Dati tecnici di navigazione: secondo i tempi del servizio di hosting.</li>
+      </ul>
+      <p class="segnaposto" data-solo-demo>[Tempi da confermare con lo studio]</p>
+
+      <h2>5. Servizi esterni</h2>
+      <p>Alcuni servizi sono forniti da aziende esterne, che trattano i dati per conto nostro o come titolari autonomi. Alcune hanno sede o server fuori dall’Unione Europea (per esempio negli Stati Uniti): in questi casi il trasferimento avviene con le garanzie previste dal GDPR, come le decisioni di adeguatezza o le clausole contrattuali standard.</p>
+      <ul>
+        <li><strong>Hosting – GitHub Pages</strong> (GitHub Inc., Stati Uniti): ospita il sito e registra dati tecnici di navigazione, come l’indirizzo IP.</li>
+        <li><strong>WhatsApp</strong> (WhatsApp Ireland Ltd., gruppo Meta): se scegli di inviare la richiesta su WhatsApp, il sito apre l’app con il messaggio già scritto. L’invio lo fai tu, e da quel momento si applica l’informativa di WhatsApp. Possibile trasferimento di dati fuori dall’UE.</li>
+        <li><strong>Agendo, sistema di prenotazione online</strong> (servizio su Google Firebase, Google Ireland Ltd. e Google LLC): se lo studio lo attiva, quando prenoti online nome, telefono, trattamento, giorno e ora vengono salvati nell’agenda dello studio. Per proteggere il sistema da accessi automatici si usa Google reCAPTCHA (App Check), che riceve dati tecnici del dispositivo. Questi servizi si caricano solo quando apri la prenotazione. Possibile trasferimento di dati fuori dall’UE. <span data-solo-demo>In questa demo Agendo è spento: la prenotazione passa da WhatsApp.</span></li>
+        <li><strong>Mappa – OpenStreetMap</strong> (OpenStreetMap Foundation, Regno Unito): la mappa si carica solo se premi “Mostra la mappa”. In quel momento il tuo browser scarica le immagini della mappa dai server di OpenStreetMap, che ricevono il tuo indirizzo IP.</li>
+        <li><strong>Link “Apri in Google Maps”</strong>: porta al sito di Google. Da quel momento si applica l’informativa di Google.</li>
+      </ul>
+      <p>Caratteri, immagini, video e librerie sono ospitati nel sito: all’apertura delle pagine il tuo browser non contatta altri servizi.</p>
+
+      <h2>6. Cookie</h2>
+      <p>Questo sito <strong>non usa cookie</strong>, né tecnici né di profilazione o statistica. Per questo non c’è un banner dei cookie. L’unica memoria usata è quella locale del browser descritta al punto 2, solo per ricordare la prenotazione in corso.</p>
+
+      <h2>7. I tuoi diritti</h2>
+      <p>In ogni momento puoi chiedere di vedere i tuoi dati, correggerli, cancellarli, limitarne l’uso, opporti al trattamento o riceverli in un formato leggibile (articoli 15–22 del GDPR). Basta scrivere a <a data-email-privacy href="mailto:privacy@esempio.it">privacy@esempio.it</a>.</p>
+      <p>Se pensi che i tuoi dati siano trattati in modo non corretto, puoi presentare un reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+
+      <h2>8. Aggiornamenti</h2>
+      <p>Ultimo aggiornamento: <span data-cfg-legale="aggiornamentoPrivacy">6 dicembre 2026</span>.</p>
+    </div>
+  </div>
+</main>
+
+<!-- @piede -->
+<footer class="piede">
+  <div class="contenitore">
+    <div class="piede__alto">
+      <div class="piede__marchio">
+        <a class="logo" href="index.html" aria-label="Fulcro: vai alla home">
+          <svg class="logo__segno" aria-hidden="true"><use href="img/icone.svg?v=1#i-fulcro"/></svg>
+          <span class="logo__nome" data-cfg="nome">Fulcro</span>
+        </a>
+        <p>Fisioterapia e osteopatia a <span data-cfg="citta">Pescara</span>, su appuntamento.</p>
+        <p class="piede__avviso">Le informazioni del sito non sostituiscono una visita.</p>
+      </div>
+      <div class="piede__colonne">
+        <div>
+          <h2>Contatti</h2>
+          <ul>
+            <li data-cfg="indirizzoCompleto">Via Esempio 12, 65121 Pescara (PE)</li>
+            <li><a data-tel href="tel:+393240806426"><span data-cfg="telefono">324 080 6426</span></a></li>
+            <li><a data-wa href="https://wa.me/393240806426" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a data-email href="mailto:info@esempio.it"><span data-cfg="email">info@esempio.it</span></a></li>
+            <li data-social="instagram"><span>Instagram</span></li>
+            <li data-social="facebook"><span>Facebook</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Orari</h2>
+          <ul class="orari" data-orari></ul>
+          <p><span class="stato" data-stato>Orari dello studio</span></p>
+        </div>
+        <div>
+          <h2>Pagine</h2>
+          <ul>
+            <li><a href="trattamenti.html">Trattamenti e prezzi</a></li>
+            <li><a href="dove-ti-fa-male.html">Dove ti fa male?</a></li>
+            <li><a href="prima-visita.html">La prima visita</a></li>
+            <li><a href="studio.html">Lo studio e il team</a></li>
+            <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+            <li data-solo-demo><a href="per-studi.html">Per gli studi: come funziona</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="piede__legale">
+      <p data-legale>Nome dello studio S.r.l. – Nome Cognome, Fisioterapista – Iscrizione all’Albo n. 0000 – P.IVA 00000000000 – Sede: Via Esempio 12, Pescara</p>
+      <p data-direttore>Direttore sanitario: Nome Cognome</p>
+      <p data-solo-demo>Progetto dimostrativo: nome, dati, prezzi e immagini sono di esempio.</p>
+    </div>
+  </div>
+</footer>
+<!-- /@piede -->
+<!-- @menu -->
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu__in">
+    <div class="menu__testa">
+      <a class="logo" href="index.html" aria-label="Fulcro: vai alla home">
+        <svg class="logo__segno" aria-hidden="true"><use href="img/icone.svg?v=1#i-fulcro"/></svg>
+        <span class="logo__nome" data-cfg="nome">Fulcro</span>
+      </a>
+      <button class="menu__chiudi" type="button" data-chiudi aria-label="Chiudi il menu"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-chiudi"/></svg></button>
+    </div>
+    <ul class="menu__lista">
+      <li><a href="index.html"><span class="num">01</span>Home</a></li>
+      <li><a href="trattamenti.html"><span class="num">02</span>Trattamenti e prezzi</a></li>
+      <li><a href="dove-ti-fa-male.html"><span class="num">03</span>Dove ti fa male?</a></li>
+      <li><a href="prima-visita.html"><span class="num">04</span>La prima visita</a></li>
+      <li><a href="studio.html"><span class="num">05</span>Lo studio e il team</a></li>
+    </ul>
+    <div class="menu__piede">
+      <p class="menu__stato"><span class="stato" data-stato>Orari dello studio</span></p>
+      <button class="btn btn--pieno btn--largo" type="button" data-prenota-visita>Prenota la prima visita</button>
+      <a class="btn btn--linea btn--largo" data-wa href="https://wa.me/393240806426" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg>Scrivici su WhatsApp</a>
+      <a class="btn btn--linea btn--largo" data-tel href="tel:+393240806426"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-tel"/></svg>Chiama <span data-cfg="telefono">324 080 6426</span></a>
+    </div>
+  </div>
+</dialog>
+<!-- /@menu -->
+<!-- @prenotazione -->
+<dialog class="foglio" id="prenotazione" aria-labelledby="pren-titolo">
+  <span class="foglio__maniglia" aria-hidden="true"></span>
+  <div class="foglio__testa">
+    <h2 id="pren-titolo">La tua prenotazione</h2>
+    <button class="chiudi" type="button" data-chiudi aria-label="Chiudi la prenotazione"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-chiudi"/></svg></button>
+  </div>
+  <form class="foglio__corpo" data-modulo-pren novalidate>
+    <div class="vuoto" data-vuoto>
+      <h3 class="titolo-vuoto">Da dove vuoi iniziare?</h3>
+      <p>Se è la prima volta, inizia da una prima visita: ascoltiamo, valutiamo e ti spieghiamo cosa proponiamo.</p>
+      <ul class="collegati" data-vuoto-scelte></ul>
+      <div class="azioni"><a class="link-freccia" href="trattamenti.html">Vedi tutti i trattamenti <svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-freccia"/></svg></a></div>
+    </div>
+
+    <div data-pieno hidden>
+      <section class="blocco" aria-labelledby="pren-riep">
+        <h3 class="blocco__titolo" id="pren-riep">Riepilogo</h3>
+        <ul class="righe" data-voci-pren></ul>
+        <div class="totali">
+          <div><span>Durata</span><span data-t-durata></span></div>
+          <div class="grande"><span>Totale indicativo</span><span data-t-prezzo></span></div>
+          <p class="nota">Il prezzo finale lo conferma lo studio<span data-solo-demo>. In questa demo i prezzi sono di esempio</span>.</p>
+        </div>
+      </section>
+
+      <section class="blocco" data-blocco-zona hidden>
+        <div class="campo">
+          <label for="f-zona">Zona per la seduta a domicilio</label>
+          <select id="f-zona" data-zona><option value="">Scegli la zona</option></select>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-giorno">
+        <h3 class="blocco__titolo" id="pren-giorno">Giorno</h3>
+        <p class="nota-agendo" data-nota-agendo hidden></p>
+        <div class="giorni" role="radiogroup" aria-labelledby="pren-giorno" data-giorni></div>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-ora">
+        <h3 class="blocco__titolo" id="pren-ora">Orario <small data-aiuto-durata></small></h3>
+        <div class="ore" role="radiogroup" aria-labelledby="pren-ora" data-ore></div>
+        <p class="aiuto" data-aiuto-orario></p>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-dati">
+        <h3 class="blocco__titolo" id="pren-dati">I tuoi dati</h3>
+        <div class="campo">
+          <label for="f-nome">Nome e cognome</label>
+          <input id="f-nome" name="nome" autocomplete="name" maxlength="80" required>
+        </div>
+        <div class="campo">
+          <label for="f-tel">Telefono <small>per confermare l’appuntamento</small></label>
+          <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
+        </div>
+        <label class="consenso"><input type="checkbox" data-privacy required><span>Ho letto l’<a href="privacy.html" aria-current="page" target="_blank" rel="noopener">informativa privacy</a>.</span></label>
+        <p class="dati-nota">I dati inviati servono solo per rispondere alla tua richiesta. Leggi l’<a href="privacy.html" aria-current="page" target="_blank" rel="noopener">informativa privacy</a>.</p>
+        <p class="salute-nota"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-info"/></svg><span>Non serve scrivere sintomi o informazioni sulla salute: ne parliamo in visita.</span></p>
+      </section>
+    </div>
+
+    <div class="fatto" data-fatto hidden tabindex="-1">
+      <div class="fatto__segno"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-spunta"/></svg></div>
+      <h3 data-fatto-titolo>Richiesta inviata</h3>
+      <p data-fatto-testo></p>
+      <dl data-fatto-riepilogo></dl>
+      <div class="azioni"><button class="btn btn--linea btn--largo" type="button" data-chiudi>Chiudi</button></div>
+    </div>
+  </form>
+  <div class="foglio__piede" data-piede hidden>
+    <p class="errore" data-errore role="alert"></p>
+    <button class="btn btn--pieno btn--largo" type="button" data-invia><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg><span data-invia-testo>Invia la richiesta su WhatsApp</span></button>
+    <p class="nota" data-invia-nota>Si apre WhatsApp con il messaggio già scritto: controlla e premi invia.</p>
+  </div>
+</dialog>
+<!-- /@prenotazione -->
+<!-- @barra -->
+<div class="barra" data-barra>
+  <div class="barra__azioni">
+    <a data-tel href="tel:+393240806426"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-tel"/></svg>Chiama</a>
+    <a data-wa href="https://wa.me/393240806426" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg>WhatsApp</a>
+    <button class="barra__prenota" type="button" data-apri-prenotazione>Prenota</button>
+  </div>
+  <button class="barra__carrello" type="button" data-apri-prenotazione data-barra-carrello hidden>
+    <span class="conta" data-b-numero>0</span>
+    <span class="barra__testi"><strong>Vedi la tua prenotazione</strong><span data-b-riassunto></span></span>
+    <span class="barra__totale" data-b-totale></span>
+    <span class="barra__freccia" aria-hidden="true"><svg class="ic"><use href="img/icone.svg?v=1#i-freccia"/></svg></span>
+  </button>
+</div>
+<div class="avviso" id="avviso" role="status" aria-live="polite"></div>
+<!-- /@barra -->
+</body>
+</html>

@@ -13,7 +13,7 @@ Cartella: ~/Desktop/SITI WEB DI PROVA/demo servizi/demo-fisioterapia. Repository
 ## Fasi
 - [x] 1. Nome controllato (ok), DIREZIONE.md, config.js, base comune (stili, componenti)
 - [x] 2. Home e Trattamenti con prenotazione completa (WhatsApp) — la sezione 3D della home per ora mostra le pose ferme (immagini in fase 4)
-- [ ] 3. Dove ti fa male? (prima 2D, poi 3D), Prima visita, Lo studio, per-studi, privacy, 404
+- [x] 3. Dove ti fa male? (versione 2D con zone, vista davanti/dietro, pannello; il 3D si aggancia in fase 4 con window.FCdove.attiva3D), Prima visita, Lo studio (mappa al clic, js/mappa.js), per-studi (QR fatto con Core Image di macOS e verificato), privacy, 404 (base href per GitHub Pages), og.jpg, icona iPhone
 - [ ] 4. 3D: manichino, 4 pose nella home, versione interattiva, controllo qualità (max 3 giri); poi colonna vertebrale se c'è tempo
 - [ ] 5. Agendo preparato e spento
 - [ ] 6. Revisione da art director (390/768/1440), almeno 10 difetti corretti, ricontrollo testi sanitari

@@ -80,6 +80,7 @@
     document.querySelectorAll('[data-tel]').forEach(function (el) { el.href = 'tel:' + s.telefonoLink; });
     document.querySelectorAll('[data-wa]').forEach(function (el) { el.href = linkWa('Ciao ' + s.nome + ', vorrei un’informazione.'); });
     document.querySelectorAll('[data-email]').forEach(function (el) { el.href = 'mailto:' + s.email; });
+    document.querySelectorAll('[data-wa-testo]').forEach(function (el) { el.href = linkWa(el.getAttribute('data-wa-testo')); });
     document.querySelectorAll('[data-maps]').forEach(function (el) { el.href = s.googleMaps; });
     document.querySelectorAll('[data-legale]').forEach(function (el) {
       el.textContent = [l.nomeStudio, l.titolare + ', ' + l.titoloProfessionale, l.albo, 'P.IVA ' + l.piva, 'Sede: ' + l.sede].join(' – ');
@@ -88,6 +89,7 @@
       if (l.direttoreSanitario) el.textContent = 'Direttore sanitario: ' + l.direttoreSanitario; else el.hidden = true;
     });
     document.querySelectorAll('[data-cfg-legale]').forEach(function (el) { var v = l[el.getAttribute('data-cfg-legale')]; if (v) el.textContent = v; });
+    document.querySelectorAll('[data-se-direttore]').forEach(function (el) { el.hidden = !l.direttoreSanitario; });
     document.querySelectorAll('[data-email-privacy]').forEach(function (el) { el.textContent = l.emailPrivacy; el.href = 'mailto:' + l.emailPrivacy; });
     document.querySelectorAll('[data-come]').forEach(function (el) { var v = (s.comeArrivare || {})[el.getAttribute('data-come')]; if (v) el.textContent = v; else el.closest('li').hidden = true; });
     document.querySelectorAll('[data-social]').forEach(function (li) {

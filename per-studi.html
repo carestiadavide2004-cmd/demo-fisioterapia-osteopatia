@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Per gli studi: come funziona · Fulcro (demo)</title>
+<meta name="description" content="Cosa fa il sito dimostrativo Fulcro per studi di fisioterapia e osteopatia: prenotazioni con WhatsApp o Agendo, Dove ti fa male?, trattamenti chiari, privacy.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Un sito per studi di fisioterapia e osteopatia (demo)">
+<meta property="og:description" content="Prenotazioni, “Dove ti fa male?” e trattamenti chiari. Senza cookie.">
+<meta property="og:image" content="https://carestiadavide2004-cmd.github.io/demo-fisioterapia-osteopatia/og.jpg">
+<link rel="preload" href="fonts/ss4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ahn-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=1">
+<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('movimento-on');setTimeout(function(){if(!window.FC_MOV)d.classList.remove('movimento-on')},4000)}})(document.documentElement)</script>
+<script src="config.js?v=1" defer></script>
+<script src="js/comune.js?v=1" defer></script>
+<script src="js/contenuti.js?v=1" defer></script>
+<script src="js/prenota.js?v=1" defer></script>
+<script src="js/vendor/gsap.min.js?v=1" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=1" defer></script>
+<script src="js/vendor/SplitText.min.js?v=1" defer></script>
+<script src="js/movimento.js?v=1" defer></script>
+</head>
+<body>
+<!-- @testata -->
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata" data-testata>
+  <div class="testata__in">
+    <a class="logo" href="index.html" aria-label="Fulcro, Fisioterapia e Osteopatia: vai alla home">
+      <svg class="logo__segno" aria-hidden="true"><use href="img/icone.svg?v=1#i-fulcro"/></svg>
+      <span class="logo__nome" data-cfg="nome">Fulcro</span>
+      <span class="logo__sotto">Fisioterapia<br>e Osteopatia</span>
+      <span class="logo__demo" data-solo-demo>Demo</span>
+    </a>
+    <nav class="nav" aria-label="Pagine principali">
+      <a href="trattamenti.html">Trattamenti</a>
+      <a href="dove-ti-fa-male.html">Dove ti fa male?</a>
+      <a href="prima-visita.html">Prima visita</a>
+      <a href="studio.html">Lo studio</a>
+    </nav>
+    <div class="testata__destra">
+      <a class="testata__tel" data-tel href="tel:+393240806426"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-tel"/></svg><span data-cfg="telefono">324 080 6426</span></a>
+      <button class="btn btn--linea btn--piccolo testata__prenota" type="button" data-apri-prenotazione>Prenota</button>
+      <button class="menu-btn" type="button" data-apri-menu aria-haspopup="dialog" aria-controls="menu">Menu <span class="menu-btn__linee" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+<!-- /@testata -->
+
+<main id="contenuto" class="pagina">
+  <section class="sezione sezione--lino per-apertura" aria-labelledby="titolo-studi">
+    <div class="contenitore due-col">
+      <div>
+        <p class="occhiello">Per i titolari di studi di fisioterapia e osteopatia</p>
+        <h1 class="per-titolo" id="titolo-studi" data-righe>Un sito che informa i pazienti e riceve prenotazioni.</h1>
+        <p class="attacco">Fulcro è una demo: nome, dati e prezzi sono di esempio. Questa pagina spiega cosa fa il sito e come si adatta al tuo studio.</p>
+        <div class="azioni">
+          <button class="btn btn--pieno" type="button" data-prenota-visita><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-cal"/></svg>Prova la prenotazione</button>
+          <a class="btn btn--linea" href="dove-ti-fa-male.html">Prova “Dove ti fa male?”</a>
+        </div>
+      </div>
+      <figure class="chat" aria-label="Esempio di richiesta che arriva allo studio su WhatsApp">
+        <div class="chat__testa"><span class="chat__avatar" aria-hidden="true">MR</span><div><strong>Mario Rossi</strong><span>richiesta dal sito</span></div></div>
+        <div class="chat__corpo">
+          <div class="fumetto">Ciao Fulcro, vorrei prenotare:
+            <ul><li>• Prima visita fisioterapica (1 h)</li></ul>
+            Giorno: martedì 15 dicembre<br>Ora: 09:30<br>Nome: Mario Rossi<br>Telefono: 333 123 4567<br>Totale indicativo: € 60
+            <time>09:12</time></div>
+          <div class="fumetto fumetto--mio">Buongiorno Mario, confermato martedì alle 9:30. Porti eventuali esami e vestiti comodi.<time>09:20</time></div>
+        </div>
+        <figcaption class="chat__nota">Messaggio di esempio: nessun dato sulla salute, solo cosa, quando e chi.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sezione" aria-labelledby="titolo-funziona">
+    <div class="contenitore">
+      <div class="testa-sez">
+        <p class="occhiello occhiello--num"><span class="num">01</span> · Come funziona</p>
+        <h2 class="titolo-sez" id="titolo-funziona" data-righe>Dal sito all’agenda, in quattro passi.</h2>
+      </div>
+      <ol class="flusso" data-sequenza>
+        <li data-entra><span class="num">Passo 1</span><h3>Il paziente sceglie</h3><p>Una prima visita o uno o più trattamenti, con durata e prezzo di partenza.</p></li>
+        <li data-entra><span class="num">Passo 2</span><h3>Giorno e ora</h3><p>Solo negli orari di apertura: niente giorni di chiusura, niente orari già passati.</p></li>
+        <li data-entra><span class="num">Passo 3</span><h3>Invia</h3><p>Su WhatsApp con il messaggio già scritto. Con Agendo la prenotazione entra direttamente in agenda.</p></li>
+        <li data-entra><span class="num">Passo 4</span><h3>Tu confermi</h3><p>Rispondi al messaggio o confermi in Agendo. Il paziente non deve registrarsi.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sezione sezione--lino" aria-labelledby="titolo-ricevi">
+    <div class="contenitore">
+      <div class="testa-sez">
+        <p class="occhiello occhiello--num"><span class="num">02</span> · Cosa ricevi</p>
+        <h2 class="titolo-sez" id="titolo-ricevi" data-righe>Pensato per uno studio sanitario.</h2>
+      </div>
+      <ul class="vantaggi" data-sequenza>
+        <li data-entra><span class="num">01</span><h3>Prenotazioni con orari veri</h3><p>Con Agendo il paziente vede solo gli orari liberi e la prenotazione entra nella tua agenda. Senza Agendo la richiesta arriva su WhatsApp, già scritta.</p></li>
+        <li data-entra><span class="num">02</span><h3>“Dove ti fa male?”</h3><p>Il paziente tocca la zona sul manichino 3D e legge informazioni generali e i trattamenti collegati. Arriva in studio più informato, senza diagnosi fai da te.</p></li>
+        <li data-entra><span class="num">03</span><h3>Trattamenti chiari</h3><p>Per ogni trattamento: cos’è, come si svolge, durata e prezzo di partenza. Tutto si cambia da un solo file.</p></li>
+        <li data-entra><span class="num">04</span><h3>Pubblicità sanitaria corretta</h3><p>Testi solo informativi: niente promesse di risultato, superlativi, recensioni o foto prima e dopo. Spazi pronti per albo, P.IVA e direttore sanitario.</p></li>
+        <li data-entra><span class="num">05</span><h3>Privacy senza banner</h3><p>Nessun cookie e nessun dato sulla salute nei moduli: si chiedono solo nome, telefono, giorno e ora. La mappa si carica solo se il paziente la chiede.</p></li>
+        <li data-entra><span class="num">06</span><h3>Veloce dal telefono</h3><p>Barra fissa con Chiama, WhatsApp e Prenota. Immagini leggere, 3D caricato solo quando serve e fermo fuori dallo schermo.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sezione" aria-labelledby="titolo-prova">
+    <div class="contenitore">
+      <div class="testa-sez">
+        <p class="occhiello occhiello--num"><span class="num">03</span> · Prova tu</p>
+        <h2 class="titolo-sez" id="titolo-prova" data-righe>Provalo come farebbe un paziente.</h2>
+      </div>
+      <div class="qr">
+        <img src="img/qr-demo.svg" alt="Codice QR che apre la demo sul telefono" width="200" height="200" loading="lazy">
+        <div>
+          <h3>Aprilo sul telefono</h3>
+          <p>Inquadra il codice: la demo è pensata prima di tutto per lo schermo piccolo.</p>
+          <ul class="lista-segni">
+            <li><span>Prenota una prima visita e guarda il messaggio che arriverebbe allo studio.</span></li>
+            <li><span>Tocca una zona del manichino in “Dove ti fa male?”.</span></li>
+            <li><span>Aggiungi due trattamenti e guarda durata e totale indicativo.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione sezione--lino" aria-labelledby="titolo-misura">
+    <div class="contenitore due-col due-col--inizio">
+      <div>
+        <p class="occhiello occhiello--num"><span class="num">04</span> · Su misura</p>
+        <h2 class="titolo-sez" id="titolo-misura" data-righe>Il tuo studio, non un modello.</h2>
+        <p class="attacco">La struttura resta, tutto il resto diventa tuo.</p>
+      </div>
+      <ul class="lista-segni lista-segni--grande">
+        <li><span><strong>Nome, colori e foto</strong> del tuo studio, con immagini vere degli ambienti.</span></li>
+        <li><span><strong>Trattamenti, durate, prezzi e orari</strong>: si cambiano da un solo file, anche le chiusure per ferie.</span></li>
+        <li><span><strong>Professionisti e dati obbligatori</strong>: nome, titolo, iscrizione all’albo, P.IVA, direttore sanitario.</span></li>
+        <li><span><strong>Agendo</strong>, quando vuoi: le prenotazioni passano da WhatsApp all’agenda con gli orari liberi veri.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sezione" aria-labelledby="titolo-dom-studi">
+    <div class="contenitore faq-griglia">
+      <div class="testa-sez">
+        <p class="occhiello occhiello--num"><span class="num">05</span> · Domande</p>
+        <h2 class="titolo-sez" id="titolo-dom-studi" data-righe>Prima di iniziare.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>I pazienti devono registrarsi?</summary><div class="faq__risposta"><p>No. Bastano nome, telefono, giorno e ora. Nessun dato sulla salute: se ne parla in visita.</p></div></details>
+        <details><summary>Devo usare per forza Agendo?</summary><div class="faq__risposta"><p>No. Senza Agendo le richieste arrivano su WhatsApp, già scritte. Agendo si accende quando vuoi, senza rifare il sito.</p></div></details>
+        <details><summary>Posso non mostrare i prezzi?</summary><div class="faq__risposta"><p>Sì. Si decide insieme: prezzo di partenza, solo la durata o “prezzo in studio”.</p></div></details>
+        <details><summary>I testi rispettano le regole della pubblicità sanitaria?</summary><div class="faq__risposta"><p>Sono scritti in modo informativo e prudente, senza promesse né recensioni. Prima della pubblicazione li ricontrolli tu: le informazioni sanitarie restano sotto la responsabilità dello studio.</p></div></details>
+        <details><summary>Il 3D funziona su tutti i telefoni?</summary><div class="faq__risposta"><p>Sì. Se il telefono non lo supporta, o se è attiva l’opzione “riduci movimento”, si vedono immagini ferme e una figura 2D con le stesse zone toccabili.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione chiamata sezione--lino" aria-labelledby="titolo-cta-studi">
+    <span class="chiamata__anello" aria-hidden="true"></span>
+    <div class="contenitore">
+      <p class="occhiello">Per il tuo studio</p>
+      <h2 class="titolo-sez" id="titolo-cta-studi" data-righe>Vuoi un sito così?</h2>
+      <p class="attacco">Scrivi su WhatsApp: ti mostriamo come diventerebbe con i dati del tuo studio.</p>
+      <div class="azioni">
+        <a class="btn btn--pieno" data-wa-testo="Ciao, ho visto la demo Fulcro per studi di fisioterapia e osteopatia e vorrei avere informazioni." href="https://wa.me/393240806426" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg>Chiedi informazioni</a>
+        <a class="btn btn--linea" href="index.html">Torna alla demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @piede -->
+<footer class="piede">
+  <div class="contenitore">
+    <div class="piede__alto">
+      <div class="piede__marchio">
+        <a class="logo" href="index.html" aria-label="Fulcro: vai alla home">
+          <svg class="logo__segno" aria-hidden="true"><use href="img/icone.svg?v=1#i-fulcro"/></svg>
+          <span class="logo__nome" data-cfg="nome">Fulcro</span>
+        </a>
+        <p>Fisioterapia e osteopatia a <span data-cfg="citta">Pescara</span>, su appuntamento.</p>
+        <p class="piede__avviso">Le informazioni del sito non sostituiscono una visita.</p>
+      </div>
+      <div class="piede__colonne">
+        <div>
+          <h2>Contatti</h2>
+          <ul>
+            <li data-cfg="indirizzoCompleto">Via Esempio 12, 65121 Pescara (PE)</li>
+            <li><a data-tel href="tel:+393240806426"><span data-cfg="telefono">324 080 6426</span></a></li>
+            <li><a data-wa href="https://wa.me/393240806426" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a data-email href="mailto:info@esempio.it"><span data-cfg="email">info@esempio.it</span></a></li>
+            <li data-social="instagram"><span>Instagram</span></li>
+            <li data-social="facebook"><span>Facebook</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Orari</h2>
+          <ul class="orari" data-orari></ul>
+          <p><span class="stato" data-stato>Orari dello studio</span></p>
+        </div>
+        <div>
+          <h2>Pagine</h2>
+          <ul>
+            <li><a href="trattamenti.html">Trattamenti e prezzi</a></li>
+            <li><a href="dove-ti-fa-male.html">Dove ti fa male?</a></li>
+            <li><a href="prima-visita.html">La prima visita</a></li>
+            <li><a href="studio.html">Lo studio e il team</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li data-solo-demo><a href="per-studi.html" aria-current="page">Per gli studi: come funziona</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="piede__legale">
+      <p data-legale>Nome dello studio S.r.l. – Nome Cognome, Fisioterapista – Iscrizione all’Albo n. 0000 – P.IVA 00000000000 – Sede: Via Esempio 12, Pescara</p>
+      <p data-direttore>Direttore sanitario: Nome Cognome</p>
+      <p data-solo-demo>Progetto dimostrativo: nome, dati, prezzi e immagini sono di esempio.</p>
+    </div>
+  </div>
+</footer>
+<!-- /@piede -->
+<!-- @menu -->
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu__in">
+    <div class="menu__testa">
+      <a class="logo" href="index.html" aria-label="Fulcro: vai alla home">
+        <svg class="logo__segno" aria-hidden="true"><use href="img/icone.svg?v=1#i-fulcro"/></svg>
+        <span class="logo__nome" data-cfg="nome">Fulcro</span>
+      </a>
+      <button class="menu__chiudi" type="button" data-chiudi aria-label="Chiudi il menu"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-chiudi"/></svg></button>
+    </div>
+    <ul class="menu__lista">
+      <li><a href="index.html"><span class="num">01</span>Home</a></li>
+      <li><a href="trattamenti.html"><span class="num">02</span>Trattamenti e prezzi</a></li>
+      <li><a href="dove-ti-fa-male.html"><span class="num">03</span>Dove ti fa male?</a></li>
+      <li><a href="prima-visita.html"><span class="num">04</span>La prima visita</a></li>
+      <li><a href="studio.html"><span class="num">05</span>Lo studio e il team</a></li>
+    </ul>
+    <div class="menu__piede">
+      <p class="menu__stato"><span class="stato" data-stato>Orari dello studio</span></p>
+      <button class="btn btn--pieno btn--largo" type="button" data-prenota-visita>Prenota la prima visita</button>
+      <a class="btn btn--linea btn--largo" data-wa href="https://wa.me/393240806426" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg>Scrivici su WhatsApp</a>
+      <a class="btn btn--linea btn--largo" data-tel href="tel:+393240806426"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-tel"/></svg>Chiama <span data-cfg="telefono">324 080 6426</span></a>
+    </div>
+  </div>
+</dialog>
+<!-- /@menu -->
+<!-- @prenotazione -->
+<dialog class="foglio" id="prenotazione" aria-labelledby="pren-titolo">
+  <span class="foglio__maniglia" aria-hidden="true"></span>
+  <div class="foglio__testa">
+    <h2 id="pren-titolo">La tua prenotazione</h2>
+    <button class="chiudi" type="button" data-chiudi aria-label="Chiudi la prenotazione"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-chiudi"/></svg></button>
+  </div>
+  <form class="foglio__corpo" data-modulo-pren novalidate>
+    <div class="vuoto" data-vuoto>
+      <h3 class="titolo-vuoto">Da dove vuoi iniziare?</h3>
+      <p>Se è la prima volta, inizia da una prima visita: ascoltiamo, valutiamo e ti spieghiamo cosa proponiamo.</p>
+      <ul class="collegati" data-vuoto-scelte></ul>
+      <div class="azioni"><a class="link-freccia" href="trattamenti.html">Vedi tutti i trattamenti <svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-freccia"/></svg></a></div>
+    </div>
+
+    <div data-pieno hidden>
+      <section class="blocco" aria-labelledby="pren-riep">
+        <h3 class="blocco__titolo" id="pren-riep">Riepilogo</h3>
+        <ul class="righe" data-voci-pren></ul>
+        <div class="totali">
+          <div><span>Durata</span><span data-t-durata></span></div>
+          <div class="grande"><span>Totale indicativo</span><span data-t-prezzo></span></div>
+          <p class="nota">Il prezzo finale lo conferma lo studio<span data-solo-demo>. In questa demo i prezzi sono di esempio</span>.</p>
+        </div>
+      </section>
+
+      <section class="blocco" data-blocco-zona hidden>
+        <div class="campo">
+          <label for="f-zona">Zona per la seduta a domicilio</label>
+          <select id="f-zona" data-zona><option value="">Scegli la zona</option></select>
+        </div>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-giorno">
+        <h3 class="blocco__titolo" id="pren-giorno">Giorno</h3>
+        <p class="nota-agendo" data-nota-agendo hidden></p>
+        <div class="giorni" role="radiogroup" aria-labelledby="pren-giorno" data-giorni></div>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-ora">
+        <h3 class="blocco__titolo" id="pren-ora">Orario <small data-aiuto-durata></small></h3>
+        <div class="ore" role="radiogroup" aria-labelledby="pren-ora" data-ore></div>
+        <p class="aiuto" data-aiuto-orario></p>
+      </section>
+
+      <section class="blocco" aria-labelledby="pren-dati">
+        <h3 class="blocco__titolo" id="pren-dati">I tuoi dati</h3>
+        <div class="campo">
+          <label for="f-nome">Nome e cognome</label>
+          <input id="f-nome" name="nome" autocomplete="name" maxlength="80" required>
+        </div>
+        <div class="campo">
+          <label for="f-tel">Telefono <small>per confermare l’appuntamento</small></label>
+          <input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
+        </div>
+        <label class="consenso"><input type="checkbox" data-privacy required><span>Ho letto l’<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</span></label>
+        <p class="dati-nota">I dati inviati servono solo per rispondere alla tua richiesta. Leggi l’<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</p>
+        <p class="salute-nota"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-info"/></svg><span>Non serve scrivere sintomi o informazioni sulla salute: ne parliamo in visita.</span></p>
+      </section>
+    </div>
+
+    <div class="fatto" data-fatto hidden tabindex="-1">
+      <div class="fatto__segno"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-spunta"/></svg></div>
+      <h3 data-fatto-titolo>Richiesta inviata</h3>
+      <p data-fatto-testo></p>
+      <dl data-fatto-riepilogo></dl>
+      <div class="azioni"><button class="btn btn--linea btn--largo" type="button" data-chiudi>Chiudi</button></div>
+    </div>
+  </form>
+  <div class="foglio__piede" data-piede hidden>
+    <p class="errore" data-errore role="alert"></p>
+    <button class="btn btn--pieno btn--largo" type="button" data-invia><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg><span data-invia-testo>Invia la richiesta su WhatsApp</span></button>
+    <p class="nota" data-invia-nota>Si apre WhatsApp con il messaggio già scritto: controlla e premi invia.</p>
+  </div>
+</dialog>
+<!-- /@prenotazione -->
+<!-- @barra -->
+<div class="barra" data-barra>
+  <div class="barra__azioni">
+    <a data-tel href="tel:+393240806426"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-tel"/></svg>Chiama</a>
+    <a data-wa href="https://wa.me/393240806426" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg>WhatsApp</a>
+    <button class="barra__prenota" type="button" data-apri-prenotazione>Prenota</button>
+  </div>
+  <button class="barra__carrello" type="button" data-apri-prenotazione data-barra-carrello hidden>
+    <span class="conta" data-b-numero>0</span>
+    <span class="barra__testi"><strong>Vedi la tua prenotazione</strong><span data-b-riassunto></span></span>
+    <span class="barra__totale" data-b-totale></span>
+    <span class="barra__freccia" aria-hidden="true"><svg class="ic"><use href="img/icone.svg?v=1#i-freccia"/></svg></span>
+  </button>
+</div>
+<div class="avviso" id="avviso" role="status" aria-live="polite"></div>
+<!-- /@barra -->
+</body>
+</html>
