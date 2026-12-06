@@ -30,7 +30,10 @@ Cartella: ~/Desktop/SITI WEB DI PROVA/demo servizi/demo-fisioterapia. Repository
   - 8 pagine a 390 e 1440: 0 errori, noindex, niente scorrimento laterale, nessuna richiesta esterna, 0 cookie. Prenotazione → messaggio WhatsApp giusto (393240806426), privacy obbligatoria, zona per il domicilio. Dove ti fa male? 3D (computer e telefono) e 2D. Mappa: niente prima del clic, tessere OpenStreetMap dopo. robots.txt, ?v= su CSS e JS, nessun campo per dati di salute.
   - Trovato e corretto: nella versione 2D (movimento ridotto) il manichino era più alto del riquadro e ginocchio e caviglia finivano sotto la nota (css: .figura2d con righe definite).
   - Pesi stimati con la compressione di GitHub Pages, telefono: home circa 1,7 MB (video 1,2 MB, 3D circa 260 KB); Dove ti fa male? circa 460 KB (3D circa 210 KB).
-- [ ] 8. Pubblicazione: repository pubblico, Pages, verifica online
+- [x] 8. Pubblicazione (6/12): repository pubblico carestiadavide2004-cmd/demo-fisioterapia-osteopatia, GitHub Pages dal ramo main.
+  - Indirizzo: https://carestiadavide2004-cmd.github.io/demo-fisioterapia-osteopatia/
+  - Verifica online (tools/online.mjs): 8 indirizzi a 390 e 1440 (404 compresa), 0 errori, 0 file mancanti, 0 richieste esterne, 0 cookie, 3D acceso, mappa solo al clic.
+  - Pesi veri al telefono: home 1,8 MB (video 1,2 MB, 3D circa 360 KB); Dove ti fa male? 470 KB (3D circa 210 KB).
 
 ## Materiali pronti
 - Foto Pexels scelte e convertite (assets/img), originali in _foto-originali (non in git). Codici in credits.md.
